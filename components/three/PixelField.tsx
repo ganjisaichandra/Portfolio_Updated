@@ -25,12 +25,12 @@ uniform vec4 uRect;      // x, y (bottom-left), w, h in device px
 uniform vec2 uMouse;     // device px, bottom-left origin
 uniform vec3 uBg;      // raw sRGB values (no colour management)
 
-// Palette: Cream #F3EEE8 · Deep Teal #17645F · Coral #FF6845 — strong + light tone of each band.
-const vec3 S0 = vec3(1.000, 0.408, 0.271); const vec3 L0 = vec3(1.000, 0.761, 0.690); // coral #FF6845 / #FFC2B0
-const vec3 S1 = vec3(0.090, 0.392, 0.373); const vec3 L1 = vec3(0.490, 0.702, 0.675); // teal #17645F / #7DB3AC
-const vec3 S2 = vec3(1.000, 0.580, 0.471); const vec3 L2 = vec3(0.984, 0.878, 0.839); // peach #FF9478 / #FBE0D6
-const vec3 S3 = vec3(0.173, 0.502, 0.478); const vec3 L3 = vec3(0.812, 0.890, 0.875); // sea #2C807A / #CFE3DF
-const vec3 S4 = vec3(0.878, 0.306, 0.173); const vec3 L4 = vec3(1.000, 0.694, 0.600); // ember #E04E2C / #FFB199
+// Palette: black & silver — a bright metal (strong) and a dark graphite (light) tone per band.
+const vec3 S0 = vec3(0.788, 0.800, 0.824); const vec3 L0 = vec3(0.180, 0.188, 0.204); // silver #C9CCD2 / graphite #2E3034
+const vec3 S1 = vec3(0.557, 0.573, 0.600); const vec3 L1 = vec3(0.122, 0.125, 0.137); // steel #8E9299 / graphite #1F2023
+const vec3 S2 = vec3(0.902, 0.906, 0.918); const vec3 L2 = vec3(0.227, 0.235, 0.255); // platinum #E6E7EA / graphite #3A3C41
+const vec3 S3 = vec3(0.643, 0.659, 0.686); const vec3 L3 = vec3(0.149, 0.153, 0.169); // pewter #A4A8AF / graphite #26272B
+const vec3 S4 = vec3(0.420, 0.435, 0.463); const vec3 L4 = vec3(0.102, 0.106, 0.118); // gunmetal #6B6F76 / graphite #1A1B1E
 
 // k in [0,5): blends smoothly coral → teal → peach → sea → ember → coral
 void orb(float k, out vec3 s, out vec3 l){
@@ -109,7 +109,7 @@ void main(){
   float h = hash(cell);
   if (h < uDissolve) lvl = 0.0;
 
-  // colour drifts across the screen through all five orbs
+  // tone drifts across the screen through the five metals
   vec3 s, l;
   orb((cuv.x * 0.8 + cuv.y * 0.35 + warp * 0.9) * 5.0 + t * 0.06, s, l);
   gl_FragColor = shade(lvl, frag, 2.0 * uDpr, s, l);
@@ -139,7 +139,7 @@ function Field() {
       uReveal: { value: 0 },
       uRect: { value: new THREE.Vector4(0, 0, 0, 0) },
       uMouse: { value: new THREE.Vector2(-9999, -9999) },
-      uBg: { value: new THREE.Vector3(243 / 255, 238 / 255, 232 / 255) }, // cream #F3EEE8
+      uBg: { value: new THREE.Vector3(10 / 255, 10 / 255, 11 / 255) }, // black #0A0A0B
     }),
     []
   );

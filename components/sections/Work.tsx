@@ -2,9 +2,21 @@
 
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
+import Image from "next/image";
+import { useRouter } from "next/navigation";
+import { navigate } from "@/lib/navigate";
+import { FigmaStatPanel } from "../FigmaStats";
 import { projects } from "@/lib/data";
 
 function Visual({ kind }: { kind: string }) {
+  if (kind === "cardlink")
+    return (
+      <div className="vis vis-cardlink">
+        <span className="cl-phone cl-back" data-depth="30"><Image src="/images/cardlink/share.png" alt="" width={390} height={844} sizes="200px" /></span>
+        <span className="cl-phone cl-front" data-depth="70"><Image src="/images/cardlink/home.png" alt="" width={390} height={844} sizes="220px" /></span>
+        <span className="chip cl-chip" data-depth="90">Case study →</span>
+      </div>
+    );
   if (kind === "fintech")
     return (
       <div className="vis vis-fintech">
@@ -14,12 +26,12 @@ function Visual({ kind }: { kind: string }) {
             <svg viewBox="0 0 200 80" preserveAspectRatio="none">
               <defs>
                 <linearGradient id="g" x1="0" x2="0" y1="0" y2="1">
-                  <stop offset="0" stopColor="#CFE3DF" stopOpacity=".5" />
-                  <stop offset="1" stopColor="#CFE3DF" stopOpacity="0" />
+                  <stop offset="0" stopColor="#E6E1FA" stopOpacity=".5" />
+                  <stop offset="1" stopColor="#E6E1FA" stopOpacity="0" />
                 </linearGradient>
               </defs>
               <path d="M0 60 L20 52 L40 58 L60 40 L80 45 L100 28 L120 34 L140 18 L160 24 L180 10 L200 14 V80 H0Z" fill="url(#g)" />
-              <path className="draw" d="M0 60 L20 52 L40 58 L60 40 L80 45 L100 28 L120 34 L140 18 L160 24 L180 10 L200 14" fill="none" stroke="#CFE3DF" strokeWidth="2.5" />
+              <path className="draw" d="M0 60 L20 52 L40 58 L60 40 L80 45 L100 28 L120 34 L140 18 L160 24 L180 10 L200 14" fill="none" stroke="#E6E1FA" strokeWidth="2.5" />
             </svg>
           </div>
           <div className="ph-row" /><div className="ph-row hl" /><div className="ph-row" />
@@ -52,6 +64,7 @@ function Visual({ kind }: { kind: string }) {
 export default function Work() {
   const root = useRef<HTMLElement>(null);
   const track = useRef<HTMLDivElement>(null);
+  const router = useRouter();
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -134,10 +147,11 @@ export default function Work() {
           <a
             key={p.title}
             href={p.href}
-            target="_blank"
-            rel="noopener noreferrer"
+            {...(p.href.startsWith("/")
+              ? { onClick: (e: React.MouseEvent) => { e.preventDefault(); navigate(router, p.href); } }
+              : { target: "_blank", rel: "noopener noreferrer" })}
             className="project"
-            data-cursor="View ↗"
+            data-cursor={p.href.startsWith("/") ? "Read" : "View ↗"}
             style={{ ["--accent-c" as string]: p.color }}
             onPointerMove={onMove}
             onPointerLeave={onLeave}
@@ -162,6 +176,7 @@ export default function Work() {
           </a>
         ))}
         <div className="project-end">
+          <FigmaStatPanel />
           <p>More on</p>
           <a href="https://www.behance.net/saichandraganji1" target="_blank" rel="noopener noreferrer">Behance ↗</a>
           <a href="https://www.figma.com/@Postify" target="_blank" rel="noopener noreferrer">Figma ↗</a>

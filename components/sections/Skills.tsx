@@ -35,10 +35,10 @@ export default function Skills() {
   return (
     <section id="skills" ref={root} className="section skills">
       <div className="section-label">
-        <span>06</span> Skills &amp; Tools
+        <span>05</span> Skills &amp; Tools
       </div>
       <div className="skills-grid">
-        <div className="sphere-wrap" data-cursor="Drag">
+        <div className="sphere-wrap" data-cursor="Drag" data-pixel>
           {mounted && <SkillSphere active={visible} />}
           <p className="sphere-hint">Drag to spin · hover a skill</p>
         </div>

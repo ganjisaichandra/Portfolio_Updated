@@ -12,21 +12,19 @@ export default function Experience() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.utils.toArray<HTMLElement>(".job-art").forEach((art) => {
-        gsap.fromTo(art, { clipPath: "inset(100% 0% 0% 0% round 22px)" }, {
-          clipPath: "inset(0% 0% 0% 0% round 22px)", duration: 1.3, ease: "expo.inOut",
-          scrollTrigger: { trigger: art, start: "top 85%" },
-        });
-      });
-
-      const cards = gsap.utils.toArray<HTMLElement>(".job");
-      cards.forEach((card, i) => {
-        if (i === cards.length - 1) return;
-        gsap.to(card.querySelector(".job-inner"), {
-          scale: 0.9 - (cards.length - i) * 0.02,
-          opacity: 0.35,
-          ease: "none",
-          scrollTrigger: { trigger: cards[i + 1], start: "top bottom", end: "top 20%", scrub: true },
+      // desktop: each card shrinks and fades a little as the next one slides over it.
+      // phones: the cards are taller than the screen, so they're a plain list instead
+      const mm = gsap.matchMedia();
+      mm.add("(min-width: 901px)", () => {
+        const cards = gsap.utils.toArray<HTMLElement>(".job");
+        cards.forEach((card, i) => {
+          if (i === cards.length - 1) return;
+          gsap.to(card.querySelector(".job-inner"), {
+            scale: 0.94 - (cards.length - i) * 0.015,
+            "--shade": 1, // a solid tint (not opacity), so the card behind never shows through
+            ease: "none",
+            scrollTrigger: { trigger: cards[i + 1], start: "top 62%", end: "top 18%", scrub: true },
+          });
         });
       });
     }, root);
@@ -40,7 +38,7 @@ export default function Experience() {
       </div>
       <div className="stack">
         {experience.map((job, i) => (
-          <article className="job" key={job.company} style={{ top: `calc(14vh + ${i * 28}px)` }}>
+          <article className="job" key={job.company} style={{ top: `calc(var(--stack-top, clamp(96px, 13vh, 120px)) + ${i * 22}px)` }}>
             <div className="job-inner glass has-photo">
               <div className="job-text">
               <div className="job-head">
@@ -59,7 +57,7 @@ export default function Experience() {
               </ul>
               </div>
               {job.image ? (
-                <Photo src={job.image.src} alt={job.image.alt} caption={job.image.caption} className="job-photo" sizes="(max-width: 900px) 100vw, 30vw" />
+                <Photo src={job.image.src} alt={job.image.alt} caption={job.image.caption} className="job-photo" pixel="in" sizes="(max-width: 900px) 100vw, 30vw" />
               ) : (
                 job.art && <JobArt kind={job.art} />
               )}

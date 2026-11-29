@@ -10,22 +10,19 @@ type Props = {
   caption?: string;
   className?: string;
   sizes?: string;
+  /** pixel-wave mode: "both" dissolves on scroll-out either way, "in" only below (for sticky photos) */
+  pixel?: "both" | "in";
 };
 
-// Greyscale photo that wipes up into view on scroll, drifts with parallax,
+// Greyscale photo that forms out of a pixel wave on scroll (see PixelWaves), drifts with parallax,
 // and blooms into full colour on hover (always colour on touch devices).
-export default function Photo({ src, alt, caption, className = "", sizes = "(max-width: 900px) 100vw, 40vw" }: Props) {
+export default function Photo({ src, alt, caption, className = "", sizes = "(max-width: 900px) 100vw, 40vw", pixel = "both" }: Props) {
   const root = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const el = root.current;
     if (!el) return;
     const ctx = gsap.context(() => {
-      gsap.fromTo(
-        ".photo-frame",
-        { clipPath: "inset(100% 0% 0% 0%)" },
-        { clipPath: "inset(0% 0% 0% 0%)", duration: 1.4, ease: "expo.inOut", scrollTrigger: { trigger: el, start: "top 85%" } }
-      );
       // gentle zoom-out anchored to the top edge, so faces/heads are never cropped
       gsap.fromTo(
         ".photo-img",
@@ -38,7 +35,7 @@ export default function Photo({ src, alt, caption, className = "", sizes = "(max
 
   return (
     <figure ref={root} className={`photo ${className}`} data-cursor="Colour">
-      <div className="photo-frame">
+      <div className="photo-frame" data-pixel={pixel}>
         <div className="photo-img">
           <Image src={src} alt={alt} fill sizes={sizes} style={{ objectFit: "cover", objectPosition: "50% 0%" }} />
         </div>

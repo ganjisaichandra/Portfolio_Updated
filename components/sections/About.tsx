@@ -50,6 +50,7 @@ export default function About() {
           alt="Illustrated portrait of Sai Chandra"
           caption="Sai Chandra — AI Graphic & UI Designer"
           className="about-photo"
+          pixel="in"
           sizes="(max-width: 900px) 100vw, 34vw"
         />
         <div className="about-content">
@@ -60,7 +61,7 @@ export default function About() {
             </span>
           ))}
         </h2>
-        <div className="about-body glass">
+        <div className="about-body glass" data-pixel>
           <p>
             I graduated from <strong>NIT Andhra Pradesh</strong> and have since designed fintech trading experiences
             across mobile, web and tablet, built reusable design systems, and now craft AI-driven creatives and motion

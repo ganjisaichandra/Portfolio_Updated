@@ -13,14 +13,22 @@ ScrollTrigger.config({ ignoreMobileResize: true });
 export default function SmoothScroll({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    // Phones scroll on a separate thread, so pinned sections (Hero, Motion) jitter/flash as they
-    // lock and unlock. normalizeScroll runs touch scrolling in sync with the animations instead.
-    const touch = window.matchMedia("(pointer: coarse)").matches;
-    if (touch) ScrollTrigger.normalizeScroll(true);
+    // Native scrolling is off (ScreenSnap moves the page one screen at a time), so no touch normalising.
     const lenis = new Lenis({ lerp: reduce ? 1 : 0.09, smoothWheel: !reduce });
     store.lenis = lenis;
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-    window.scrollTo(0, 0);
+    // arrived by scrolling up from the next page: open this one at its bottom, otherwise at its top.
+    // The flag is cleared on a timer, not here, because React's dev strict mode mounts twice.
+    if (store.arriveAt === "end") {
+      setTimeout(() => { store.arriveAt = null; }, 0);
+      ScrollTrigger.refresh();
+      const bottom = document.documentElement.scrollHeight - window.innerHeight;
+      window.scrollTo(0, bottom); // set the window directly: Lenis may already think it is there
+      lenis.scrollTo(bottom, { immediate: true, force: true });
+      ScrollTrigger.update();
+    } else {
+      window.scrollTo(0, 0);
+    }
 
     lenis.on("scroll", (l: Lenis) => {
       store.velocity = l.velocity;
@@ -59,7 +67,6 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
       window.removeEventListener("load", refresh);
       ro.disconnect();
       clearTimeout(t);
-      if (touch) ScrollTrigger.normalizeScroll(false);
       lenis.destroy();
       store.lenis = null;
     };

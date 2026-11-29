@@ -7,6 +7,10 @@ export const store = {
   mousePx: { x: -9999, y: -9999 }, // CSS pixels
   velocity: 0,
   lenis: null as Lenis | null,
+  // set by ScreenSnap: moves to the screen nearest a target with the full-screen transition
+  snapTo: null as ((target: string | number) => void) | null,
+  // set before scrolling back to the previous page, so it opens at its bottom
+  arriveAt: null as "end" | null,
   // Driven by GSAP in the Hero, read by the PixelField shader
   pixel: {
     intro: 1, // 1 = field fully dissolved (before load), 0 = fully built
@@ -17,6 +21,7 @@ export const store = {
 };
 
 export function scrollToTarget(target: string | number) {
+  if (store.snapTo) return store.snapTo(target);
   if (store.lenis) store.lenis.scrollTo(target, { duration: 1.6 });
   else if (typeof target === "string") document.querySelector(target)?.scrollIntoView({ behavior: "smooth" });
 }

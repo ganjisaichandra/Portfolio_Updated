@@ -4,23 +4,19 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { gsap } from "gsap";
 import Magnetic from "./Magnetic";
-import { scrollToTarget, store } from "@/lib/store";
+import { usePathname, useRouter } from "next/navigation";
+import { store } from "@/lib/store";
+import { navigate, pages } from "@/lib/navigate";
 import { profile } from "@/lib/data";
 
-const links = [
-  ["About", "#about"],
-  ["Experience", "#experience"],
-  ["Work", "#work"],
-  ["Graphics", "#graphics"],
-  ["Motion", "#motion"],
-  ["Skills", "#skills"],
-  ["Contact", "#contact"],
-] as const;
+const links = pages.map((p) => [p.label, p.href] as const);
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
   const menu = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLElement>(null);
+  const router = useRouter();
+  const path = usePathname();
 
   useEffect(() => {
     let ticking = false;
@@ -69,22 +65,22 @@ export default function Nav() {
   const go = (e: React.MouseEvent, href: string) => {
     e.preventDefault();
     setOpen(false);
-    // wait a tick so scrolling is unlocked before we scroll
-    setTimeout(() => scrollToTarget(href), 50);
+    // let the menu start closing, then change page with the pixel wipe
+    setTimeout(() => navigate(router, href), 50);
   };
 
   return (
     <>
       <header className={`nav ${open ? "open" : ""}`}>
         <div className="nav-pill">
-          <a href="#top" className="logo" onClick={(e) => go(e, "#top")} aria-label="Sai Chandra — back to top">
+          <a href="/" className="logo" onClick={(e) => go(e, "/")} aria-label="Sai Chandra — all tiles">
             <span className="logo-mark">
               <Image src="/images/avatar.jpg" alt="" width={68} height={68} priority />
             </span>
           </a>
           <nav className="nav-links" aria-label="Primary">
             {links.slice(0, 6).map(([label, href]) => (
-              <a key={href} href={href} onClick={(e) => go(e, href)}>
+              <a key={href} href={href} onClick={(e) => go(e, href)} className={path === href || path.startsWith(href + "/") ? "active" : undefined} aria-current={path === href ? "page" : undefined}>
                 {label}
               </a>
             ))}
@@ -106,13 +102,14 @@ export default function Nav() {
         </div>
         <div className="nav-right">
           <Magnetic>
-            <a href="#contact" className="nav-cta" onClick={(e) => go(e, "#contact")}>
-              Let&apos;s talk
-            </a>
-          </Magnetic>
-          <Magnetic>
-            <a href="#contact" className="nav-arrow" aria-label="Contact" onClick={(e) => go(e, "#contact")}>
-              →
+            {/* one pill with the arrow inside — the same button as the home page's "About me" */}
+            <a href="/contact" className="nav-cta pill-btn" onClick={(e) => go(e, "/contact")}>
+              <span className="pill-btn-label">Let&apos;s talk</span>
+              <i className="pill-btn-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </i>
             </a>
           </Magnetic>
         </div>

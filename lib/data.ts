@@ -53,13 +53,22 @@ export const experience: {
 
 export const projects = [
   {
+    title: "CardLink",
+    kicker: "Case study · Product Design + PM",
+    desc: "A digital business card you share by QR, NFC tap, link or WhatsApp — the receiver saves it in one tap, no app needed.",
+    tags: ["Product Design", "Product Management", "Mobile App"],
+    href: "/work/cardlink", // internal case-study page
+    visual: "cardlink",
+    color: "#FF8A3D",
+  },
+  {
     title: "Fintech Trading Platform",
     kicker: "Zanskar · Product Design · 2026",
     desc: "Orders, Wealth Dashboard, IPO, Mutual Funds & Commodities across mobile, web and tablet — backed by a reusable design system.",
     tags: ["Product Design", "Design System", "Dashboards"],
     href: profile.links.behance,
     visual: "fintech",
-    color: "#0F4A46",
+    color: "#1B1736",
   },
   {
     title: "Techkriya Tech Fest",
@@ -68,7 +77,7 @@ export const projects = [
     tags: ["UI/UX", "Interaction", "Web"],
     href: profile.links.behance,
     visual: "fest",
-    color: "#2C807A",
+    color: "#8E6BD8",
   },
   {
     title: "AI Creative Workflows",
@@ -77,7 +86,7 @@ export const projects = [
     tags: ["AI", "Motion", "Prompting"],
     href: profile.links.figma,
     visual: "ai",
-    color: "#E04E2C",
+    color: "#8E6BD8",
   },
 ];
 
@@ -85,14 +94,14 @@ export const skills = {
   Design: [
     "Product Design", "UI/UX Design", "User Research", "Wireframing", "Prototyping",
     "Design Systems", "Interaction Design", "Information Architecture", "User Flows",
-    "Visual Design", "Responsive Design", "Usability Testing",
+    "Visual Design", "Responsive Design", "Usability Testing", "Product Management",
   ],
   Tools: [
     "Figma", "FigJam", "Photoshop", "Illustrator", "Canva", "Framer", "Rive",
-    "Cursor", "Claude", "Stitch", "Lovable",
+    "Cursor", "Claude", "Stitch", "Lovable", "Power BI",
   ],
   Development: [
-    "HTML", "CSS", "JavaScript", "React.js", "Next.js", "Three.js", "Tailwind CSS", "GitHub", "Vercel",
+    "HTML", "CSS", "JavaScript", "Python", "React.js", "Next.js", "Three.js", "Tailwind CSS", "GitHub", "Vercel",
   ],
 };
 
@@ -101,6 +110,7 @@ export const sphereWords = [
   "Design Systems", "Motion", "Claude", "Cursor", "Photoshop", "Illustrator", "Wireframing",
   "User Research", "Tailwind", "Interaction", "Visual Design", "IA", "Lovable", "FigJam",
   "Canva", "GitHub", "Vercel", "User Flows", "Usability", "Responsive", "Stitch", "AI Workflows",
+  "Python", "Power BI", "Product Mgmt",
 ];
 
 // AI-generated graphic design samples (shown on the oval carousel)
@@ -111,3 +121,15 @@ export const graphics = [
   { src: "/images/graphics/geometric-flow.jpg", title: "Geometric Flow", kind: "Abstract Series", alt: "Isometric terracotta and stone architecture poster titled Geometric Flow" },
   { src: "/images/graphics/serum.jpg", title: "Luxury Serum Still Life", kind: "Beauty Product", alt: "Glass serum bottle on stone with white flowers and water ribbons" },
 ];
+
+// Figma Community stats shown on the home grid and the Work page (components/FigmaStats.tsx).
+// Update the numbers here when they grow. `top` is the most-viewed community file.
+export const figmaCommunity = {
+  profile: "https://www.figma.com/@Postify",
+  handle: "@Postify",
+  top: {
+    title: "", // the file's name, e.g. "CardLink UI Kit" (leave empty to show "Top community file")
+    url: "", // the file's Community link (falls back to the profile)
+    views: 4800,
+  },
+};

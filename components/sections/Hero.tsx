@@ -40,7 +40,7 @@ export default function Hero() {
           scrub: 0.8,
         },
       });
-      tl.to(".ha .char", { opacity: 0, color: "#b3b3b3", stagger: 0.012, duration: 0.25, ease: "none" }, 0)
+      tl.to(".ha .char", { opacity: 0, color: "#3A3C41", stagger: 0.012, duration: 0.25, ease: "none" }, 0)
         .to(p, { dissolve: 1, duration: 0.45, ease: "power1.in" }, 0.08)
         .to(p, { reveal: 1, duration: 0.3, ease: "none" }, 0.22)
         .to(".hero-actions", { opacity: 0, y: 20, duration: 0.2 }, 0.1)
