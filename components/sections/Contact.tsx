@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import Magnetic from "../Magnetic";
 import Photo from "../Photo";
+import ContactForm from "../ContactForm";
 import { profile } from "@/lib/data";
 import { scrollToTarget } from "@/lib/store";
 
@@ -90,6 +91,7 @@ export default function Contact() {
         </div>
         </div>
         </div>
+        <ContactForm />
         <div className="contact-row">
           <button className="email" onClick={copy} data-cursor={copied ? "Copied!" : "Copy"} aria-label={`Copy ${profile.email}`}>
             <span className="email-text">{profile.email}</span>
