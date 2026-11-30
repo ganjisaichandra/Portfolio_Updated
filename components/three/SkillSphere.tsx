@@ -128,6 +128,8 @@ function FitCamera() {
 
 export default function SkillSphere({ active = true }: { active?: boolean }) {
   const mobile = typeof window !== "undefined" && window.innerWidth < 760;
+  // on touch screens the sphere spins by itself but never captures the finger, so swipes scroll the page
+  const touch = typeof window !== "undefined" && window.matchMedia("(hover: none) and (pointer: coarse)").matches;
   return (
     <Canvas
       frameloop={active ? "always" : "never"}
@@ -135,11 +137,12 @@ export default function SkillSphere({ active = true }: { active?: boolean }) {
       dpr={mobile ? [1, 1.5] : [1, 1.75]}
       resize={{ debounce: { scroll: 0, resize: 200 }, scroll: false }}
       gl={{ alpha: true }}
+      style={touch ? { touchAction: "pan-y", pointerEvents: "none" } : undefined}
     >
       <fog attach="fog" args={["#07060B", 9, 17]} />
       <FitCamera />
       <Cloud />
-      <OrbitControls enableZoom={false} enablePan={false} rotateSpeed={0.6} autoRotate autoRotateSpeed={0.6} />
+      <OrbitControls enableZoom={false} enablePan={false} enableRotate={!touch} rotateSpeed={0.6} autoRotate autoRotateSpeed={0.6} />
     </Canvas>
   );
 }

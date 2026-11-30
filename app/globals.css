@@ -1050,7 +1050,8 @@ html.screen-snap body { overscroll-behavior: none; }
       "intro intro" "intro intro" "intro intro"
       "work work" "work work"
       "exp exp" "exp exp"
-      "gfx contact" "gfx contact"
+      "gfx gfx" "gfx gfx"
+      "contact contact"
       "skills skills" "resume resume";
   }
   .tile { border-radius: 20px; }
@@ -1967,3 +1968,35 @@ body:has(.is-page > .contact) .nav-cta.pill-btn .pill-btn-icon { background: #07
 /* one typeface: anything that still asks for the old serif or a slanted italic gets Space Grotesk upright */
 :root { --serif: var(--font-grotesk), system-ui, sans-serif; }
 .skill-group h4, .job h3 span, .menu-link, .project-end a, .email, .fest-word, .marquee-track span { font-style: normal; }
+
+/* ---------- touch devices: native, smooth scrolling ---------- */
+@media (hover: none) and (pointer: coarse) {
+  html, body { overscroll-behavior-y: auto; -webkit-overflow-scrolling: touch; }
+  .sphere-wrap { cursor: default; touch-action: pan-y; }
+  .sphere-hint { display: none; }
+  /* no heavy live blur while scrolling */
+  .tile, .glass, .project-inner, .cs-card, .next-tile, .fs-panel, .nav-pill, .fv-window { backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
+/* phones: pull the graphics carousel up under its intro line */
+@media (max-width: 760px) {
+  .is-page .gfx-stage { height: 500px; margin-top: -48px; }
+  .gfx-head { gap: 14px; }
+}
+
+/* ---------- phones: every tile full width with the same comfortable padding ---------- */
+@media (max-width: 760px) {
+  .tile { padding: 22px; }
+  .tile-intro { padding: 22px; }
+  .tile-arrow { top: 16px; right: 16px; }
+  /* Contact tile: room for "Let's talk." and the full address */
+  .tile-contact { min-height: 200px; }
+  .tile-contact .contact-word { font-size: clamp(2.2rem, 11vw, 2.8rem); }
+  .tile-contact .tile-meta, .tile-figma .tile-meta { white-space: normal; overflow-wrap: anywhere; text-overflow: clip; overflow: visible; }
+  .tile-gfx { min-height: 300px; }
+  /* Contact page: address, copy chip and links on an even rhythm */
+  .contact-row { gap: 22px; padding-top: 28px; margin-top: 44px; }
+  .contact .email { gap: 12px; width: 100%; }
+  .email-text { font-size: clamp(1.15rem, 6.2vw, 1.6rem); overflow-wrap: anywhere; }
+  .socials { display: grid; grid-template-columns: repeat(2, max-content); gap: 10px 32px; width: 100%; }
+  .socials a { padding: 4px 0; }
+}

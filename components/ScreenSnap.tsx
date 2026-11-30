@@ -16,6 +16,7 @@ import { screenWipe } from "@/lib/pixelWave";
     of stepping; at its first/last frame a fresh gesture moves on to the neighbouring screen.
   - Past the last screen of a page the wheel moves on to the next page (Home → About → … → Contact);
     above the first screen it goes back to the previous page, opened at its bottom.
+  - Touch devices are left alone: they scroll natively (with momentum).
   - Moving within a tall or pinned section (hero, experience, work, motion…): the page glides
     exactly one screen, so the scroll-driven animations still play.
   Screens are re-measured whenever ScrollTrigger refreshes (load, resize, font swap).
@@ -34,6 +35,10 @@ export default function ScreenSnap() {
   const router = useRouter();
 
   useEffect(() => {
+    // Phones and tablets keep native momentum scrolling — screen-by-screen paging fights the finger.
+    // (Links, tiles and "Next" still change page with the pixel wipe; see lib/navigate.ts.)
+    if (window.matchMedia("(hover: none) and (pointer: coarse)").matches) return;
+
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let points: Point[] = [];
     let zones: Zone[] = [];
