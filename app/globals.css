@@ -2000,3 +2000,32 @@ body:has(.is-page > .contact) .nav-cta.pill-btn .pill-btn-icon { background: #07
   .socials { display: grid; grid-template-columns: repeat(2, max-content); gap: 10px 32px; width: 100%; }
   .socials a { padding: 4px 0; }
 }
+
+/* ---------- contact form → Discord ---------- */
+.cform { margin-top: clamp(40px, 6vh, 64px); padding: clamp(22px, 3vw, 36px); border-radius: 28px;
+  background: rgba(7, 6, 11, 0.38); border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); display: flex; flex-direction: column; gap: 18px; max-width: 880px; }
+.cform-head h3 { font-family: var(--font-grotesk), system-ui, sans-serif; font-size: clamp(1.3rem, 2vw, 1.7rem); font-weight: 600; letter-spacing: -0.02em; color: #fff; }
+.cform-head p { margin-top: 6px; font-size: 0.95rem; color: rgba(255, 255, 255, 0.72); }
+.cform-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.cfield { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.cfield span { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255, 255, 255, 0.7); }
+.cfield input, .cfield textarea { width: 100%; font: inherit; font-size: 1rem; color: #fff; background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 16px; padding: 14px 16px; outline: none;
+  transition: border-color 0.3s, background 0.3s, box-shadow 0.3s; cursor: text; }
+.cfield textarea { resize: vertical; min-height: 120px; max-height: 320px; line-height: 1.55; }
+.cfield input::placeholder, .cfield textarea::placeholder { color: rgba(255, 255, 255, 0.42); }
+.cfield input:focus, .cfield textarea:focus { border-color: #fff; background: rgba(255, 255, 255, 0.11); box-shadow: 0 0 0 4px rgba(255, 138, 61, 0.28); }
+.cform-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.cform-foot { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.cform-send { border: 0; cursor: pointer; font: inherit; }
+.cform-send:disabled { opacity: 0.7; cursor: progress; }
+.cform-status { font-size: 0.95rem; min-height: 1.4em; }
+.cform-status.is-sent { color: #C9F5D4; }
+.cform-status.is-error { color: #FFD2C2; }
+@media (max-width: 760px) {
+  .cform { border-radius: 22px; padding: 22px; gap: 16px; backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(7, 6, 11, 0.55); }
+  .cform-row { grid-template-columns: 1fr; gap: 16px; }
+  .cfield input, .cfield textarea { font-size: 16px; } /* 16px stops iOS zooming on focus */
+  .cform-send { width: 100%; justify-content: space-between; }
+}
