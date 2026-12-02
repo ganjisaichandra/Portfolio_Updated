@@ -25,23 +25,32 @@ function Tile({
     e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
     e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
   };
+  // The card has a rounded notch cut out of its bottom-right corner (a CSS mask), and the arrow button
+  // sits in that notch. The mask would hide anything inside the card, so the arrow is a sibling; it
+  // ignores the pointer, so hovering or clicking it still lands on the card underneath.
   return (
-    <a
-      href={href}
-      onClick={onClick}
-      onPointerMove={onMove}
-      className={`tile tile-${area} ${className}`}
-      style={{ gridArea: area }}
-      aria-label={label}
-      data-cursor={cursor}
-      data-pixel
-      {...(download ? { download: true } : {})}
-      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-    >
-      <span className="tile-glow" aria-hidden="true" />
-      {children}
-      <span className="tile-arrow" aria-hidden="true">{download ? "↓" : "↗"}</span>
-    </a>
+    <div className={`tile-slot slot-${area}`} style={{ gridArea: area }} data-reveal>
+      <a
+        href={href}
+        onClick={onClick}
+        onPointerMove={onMove}
+        className={`tile tile-${area} ${className}`}
+        aria-label={label}
+        data-cursor={cursor}
+        {...(download ? { download: true } : {})}
+        {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      >
+        <span className="tile-glow" aria-hidden="true" />
+        {/* border beam: a short light that travels around the tile's edge */}
+        <span className="tile-beam" aria-hidden="true"><i /></span>
+        {children}
+      </a>
+      <span className="tile-arrow tile-notch-btn" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          {download ? <path d="M12 5v14M6 13l6 6 6-6" /> : <path d="M7 17 17 7M9 7h8v8" />}
+        </svg>
+      </span>
+    </div>
   );
 }
 

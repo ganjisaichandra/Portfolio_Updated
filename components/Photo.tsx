@@ -10,13 +10,11 @@ type Props = {
   caption?: string;
   className?: string;
   sizes?: string;
-  /** pixel-wave mode: "both" dissolves on scroll-out either way, "in" only below (for sticky photos) */
-  pixel?: "both" | "in";
 };
 
-// Greyscale photo that forms out of a pixel wave on scroll (see PixelWaves), drifts with parallax,
+// Greyscale photo that reveals on scroll (see Reveal), drifts with parallax,
 // and blooms into full colour on hover (always colour on touch devices).
-export default function Photo({ src, alt, caption, className = "", sizes = "(max-width: 900px) 100vw, 40vw", pixel = "both" }: Props) {
+export default function Photo({ src, alt, caption, className = "", sizes = "(max-width: 900px) 100vw, 40vw" }: Props) {
   const root = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -35,7 +33,7 @@ export default function Photo({ src, alt, caption, className = "", sizes = "(max
 
   return (
     <figure ref={root} className={`photo ${className}`} data-cursor="Colour">
-      <div className="photo-frame" data-pixel={pixel}>
+      <div className="photo-frame" data-reveal>
         <div className="photo-img">
           <Image src={src} alt={alt} fill sizes={sizes} style={{ objectFit: "cover", objectPosition: "50% 0%" }} />
         </div>

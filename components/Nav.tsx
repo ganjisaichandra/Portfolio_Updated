@@ -65,7 +65,7 @@ export default function Nav() {
   const go = (e: React.MouseEvent, href: string) => {
     e.preventDefault();
     setOpen(false);
-    // let the menu start closing, then change page with the pixel wipe
+    // let the menu start closing, then change page with the curtain
     setTimeout(() => navigate(router, href), 50);
   };
 

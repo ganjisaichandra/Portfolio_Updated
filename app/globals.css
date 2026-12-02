@@ -65,7 +65,6 @@ em { font-family: var(--display); font-style: italic; font-weight: 400; }
 
 /* ---------- Layers ---------- */
 .webgl { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
-.pixel-waves { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 60; pointer-events: none; }
 main, .footer { position: relative; z-index: 2; }
 
 /* ---------- Cursor ---------- */
@@ -2136,4 +2135,166 @@ body:has(.is-page > .contact) .nav-cta.pill-btn .pill-btn-icon { background: #07
   .gfx-lens .clc-cap { font-size: 0.9rem; }
   .gfx-lens .clc-ctl { left: var(--pad); right: var(--pad); }
   .gfx-lens .clc-bar { width: auto; flex: 1; margin: 0 16px; }
+}
+
+/* ============================================================
+   BENTO: notched cards. A rounded notch is cut out of each tile's bottom-right corner and the
+   arrow button sits in it. The notch's inner curve is concentric with the button.
+   --nn notch size · --nb button size · --nr fillet at the two tips · --ni inner radius
+   ============================================================ */
+.tile-slot {
+  --nn: 72px; --nb: 56px; --nr: 16px; --ni: calc(var(--nn) - var(--nb) / 2);
+  position: relative; display: grid; min-width: 0; min-height: 0; border-radius: 22px;
+  transition: transform 0.6s var(--ease);
+}
+.tile-slot > .tile {
+  grid-area: 1 / 1; min-width: 0; min-height: 0;
+  --m: linear-gradient(#000 0 0);
+  --cap: radial-gradient(circle at 0 0, #000 calc(var(--nr) - 0.5px), transparent var(--nr));
+  -webkit-mask:
+    var(--m) 0 0 / calc(100% - var(--nr)) calc(100% - var(--nn)) no-repeat,
+    var(--m) 0 0 / 100% calc(100% - var(--nn) - var(--nr)) no-repeat,
+    var(--m) 0 0 / calc(100% - var(--nn)) calc(100% - var(--nr)) no-repeat,
+    var(--m) 0 0 / calc(100% - var(--nn) - var(--nr)) 100% no-repeat,
+    var(--cap) right 0 bottom var(--nn) / var(--nr) var(--nr) no-repeat,
+    var(--cap) right var(--nn) bottom 0 / var(--nr) var(--nr) no-repeat,
+    radial-gradient(circle at 100% 100%, transparent calc(var(--ni) - 0.5px), #000 var(--ni))
+      right calc(var(--nn) - var(--ni)) bottom calc(var(--nn) - var(--ni)) / var(--ni) var(--ni) no-repeat;
+          mask:
+    var(--m) 0 0 / calc(100% - var(--nr)) calc(100% - var(--nn)) no-repeat,
+    var(--m) 0 0 / 100% calc(100% - var(--nn) - var(--nr)) no-repeat,
+    var(--m) 0 0 / calc(100% - var(--nn)) calc(100% - var(--nr)) no-repeat,
+    var(--m) 0 0 / calc(100% - var(--nn) - var(--nr)) 100% no-repeat,
+    var(--cap) right 0 bottom var(--nn) / var(--nr) var(--nr) no-repeat,
+    var(--cap) right var(--nn) bottom 0 / var(--nr) var(--nr) no-repeat,
+    radial-gradient(circle at 100% 100%, transparent calc(var(--ni) - 0.5px), #000 var(--ni))
+      right calc(var(--nn) - var(--ni)) bottom calc(var(--nn) - var(--ni)) / var(--ni) var(--ni) no-repeat;
+}
+/* the whole slot lifts, so card and button move together */
+.tile-slot > .tile:hover { transform: none; }
+.tile-slot:hover { transform: translateY(-3px); }
+/* the mask would hide the card's own focus ring, so the slot draws it */
+.tile-slot > .tile:focus-visible { outline: none; }
+.tile-slot:has(> .tile:focus-visible) { outline: 2px solid var(--orange); outline-offset: 4px; }
+
+/* the button in the notch: always visible, fills with the accent on hover */
+.tile-slot > .tile-notch-btn {
+  position: absolute; top: auto; left: auto; right: 0; bottom: 0; z-index: 3;
+  width: var(--nb); height: var(--nb); border-radius: 50%; display: grid; place-items: center;
+  opacity: 1; transform: none; pointer-events: none;
+  background: rgba(255, 255, 255, 0.07); color: #fff; border: 1px solid var(--hair, rgba(255, 255, 255, 0.1));
+  backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%);
+  transition: background 0.45s var(--ease), color 0.45s var(--ease), border-color 0.45s var(--ease), box-shadow 0.45s var(--ease);
+}
+.tile-notch-btn svg { width: 20px; height: 20px; transition: transform 0.55s var(--ease); }
+.tile-slot:hover > .tile-notch-btn {
+  background: var(--orange); color: #07060B; border-color: transparent; transform: none;
+  box-shadow: 0 14px 30px -12px rgba(255, 138, 61, 0.7);
+}
+.tile-slot:hover > .tile-notch-btn svg { transform: translate(2px, -2px); }
+.slot-contact > .tile-notch-btn { background: #fff; color: #07060B; border-color: transparent; }
+.slot-contact:hover > .tile-notch-btn { background: #07060B; color: #fff; box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.6); }
+
+/* keep bottom-right text out of the notch */
+.tile-slot .tile-meta { padding-right: calc(var(--nn) - clamp(18px, 1.6vw, 26px)); }
+
+@media (max-width: 760px) {
+  .tile-slot { --nn: 64px; --nb: 50px; --nr: 14px; border-radius: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tile-slot, .tile-notch-btn, .tile-notch-btn svg { transition: none; }
+  .tile-slot:hover { transform: none; }
+}
+/* tiles whose content runs to the bottom-right corner */
+/* desktop grid: the Experience tile is narrow, so its timeline skips the current role (already shown above it) to clear the notch */
+@media (min-width: 1101px) {
+  .slot-exp .exp-line li:first-child { display: none; }
+  .slot-exp .tile-body { padding-bottom: calc(var(--nn) - clamp(18px, 1.6vw, 26px)); }
+}
+.slot-resume .fs-tile { padding-bottom: calc(var(--nn) - clamp(18px, 1.6vw, 26px)); }
+.slot-resume .tile-meta { padding-right: 0; }
+/* the email can't wrap, so on the grid the Contact copy sits above the notch instead of beside it */
+@media (min-width: 761px) {
+  .slot-contact .tile-body { padding-bottom: calc(var(--nn) - clamp(18px, 1.6vw, 26px)); }
+  .slot-contact .tile-meta { padding-right: 0; }
+}
+
+/* full-screen viewer: the frame takes each creative's own shape (banners, squares, posters) */
+.gfx-lightbox-img { width: auto; aspect-ratio: auto; line-height: 0; }
+.gfx-lightbox-img img { display: block; width: auto; height: auto; max-width: min(88vw, 1200px); max-height: 76vh; object-fit: contain; }
+
+/* ============================================================
+   BENTO: border beam. A short gradient light travels round each tile's edge.
+   .tile-beam is a ring the width of the border (everything inside it is masked away);
+   its <i> rides the ring's rounded-rect path at an even speed.
+   ============================================================ */
+.tile-beam {
+  --beam-size: 200px; --beam-w: 2px; --beam-r: 22px;
+  position: absolute; inset: 0; z-index: 4; pointer-events: none; border-radius: var(--beam-r);
+  border: var(--beam-w) solid transparent;
+  -webkit-mask: linear-gradient(transparent, transparent), linear-gradient(#000, #000);
+  -webkit-mask-clip: padding-box, border-box; -webkit-mask-composite: source-in;
+          mask: linear-gradient(transparent, transparent), linear-gradient(#000, #000);
+          mask-clip: padding-box, border-box; mask-composite: intersect;
+}
+.tile-beam i {
+  position: absolute; width: var(--beam-size); aspect-ratio: 1;
+  offset-path: rect(0 auto auto 0 round var(--beam-r)); offset-anchor: 90% 50%;
+  background: linear-gradient(to left, #FFFFFF 0%, #FFE4CF 14%, #FF9A55 32%, #D0738A 55%, #B7B0F0 76%, transparent 100%);
+  animation: beamRun var(--beam-dur, 9s) linear infinite; animation-delay: var(--beam-delay, 0s);
+}
+@keyframes beamRun { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+/* each tile starts at a different point; loops are long so the light drifts rather than races */
+.slot-intro   .tile-beam i { --beam-dur: 22s; --beam-delay: -3s; --beam-size: 260px; }
+.slot-work    .tile-beam i { --beam-dur: 16s; --beam-delay: -5s; }
+.slot-exp     .tile-beam i { --beam-dur: 14s; --beam-delay: -9s; }
+.slot-gfx     .tile-beam i { --beam-dur: 15s; --beam-delay: -4s; }
+.slot-contact .tile-beam i { --beam-dur: 16s; --beam-delay: -8s; background: linear-gradient(to left, #FFFFFF, rgba(255, 255, 255, 0.7) 40%, transparent); }
+.slot-skills  .tile-beam i { --beam-dur: 15s; --beam-delay: -6s; }
+.slot-resume  .tile-beam i { --beam-dur: 13s; --beam-delay: -2s; }
+/* only while the cursor is on the tile: the beam fades in slowly and starts to travel,
+   then fades out and pauses where it is when the cursor leaves */
+.tile-beam { opacity: 0; transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+.tile-beam i { animation-play-state: paused; }
+.tile:hover .tile-beam, .tile:focus-visible .tile-beam { opacity: 1; transition-duration: 1.2s; }
+.tile:hover .tile-beam i, .tile:focus-visible .tile-beam i { animation-play-state: running; }
+@media (max-width: 760px) { .tile-beam { --beam-r: 20px; } }
+@media (prefers-reduced-motion: reduce) { .tile-beam { display: none; } }
+
+/* ============================================================
+   TRANSITIONS: curtain (lib/curtain.ts) + scroll reveal (components/Reveal.tsx)
+   A dark panel with softly curved edges sweeps across the screen between pages and sections;
+   its edges carry a faint orange (leading) and lavender (trailing) glow.
+   ============================================================ */
+.curtain { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; overflow: hidden; visibility: hidden; background: none; }
+.curtain.is-active { visibility: visible; }
+.curtain.page-wipe { z-index: 200; }
+.curtain.screen-wipe { z-index: 70; }
+.curtain-panel {
+  position: absolute; left: -12%; right: -12%; top: -14vh; height: 128vh; border-radius: 50% / 14vh;
+  display: grid; place-items: center; will-change: transform;
+  background:
+    radial-gradient(ellipse 45% 40% at 22% 30%, rgba(255, 138, 61, 0.22), transparent 70%),
+    radial-gradient(ellipse 45% 45% at 80% 72%, rgba(59, 62, 146, 0.45), transparent 70%),
+    radial-gradient(ellipse 40% 35% at 55% 50%, rgba(208, 115, 138, 0.12), transparent 70%),
+    #07060B;
+}
+.curtain[data-dir="up"] .curtain-panel {
+  box-shadow: inset 0 2px 0 rgba(255, 170, 110, 0.55), inset 0 -2px 0 rgba(183, 176, 240, 0.4),
+    0 -30px 80px -20px rgba(255, 138, 61, 0.35), 0 30px 80px -20px rgba(142, 107, 216, 0.3);
+}
+.curtain[data-dir="down"] .curtain-panel {
+  box-shadow: inset 0 -2px 0 rgba(255, 170, 110, 0.55), inset 0 2px 0 rgba(183, 176, 240, 0.4),
+    0 30px 80px -20px rgba(255, 138, 61, 0.35), 0 -30px 80px -20px rgba(142, 107, 216, 0.3);
+}
+.curtain-mark { display: flex; flex-direction: column; align-items: center; gap: 14px; opacity: 0; text-align: center; }
+.curtain-index {
+  font-family: var(--body); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.32em; text-transform: uppercase;
+  color: rgba(244, 241, 236, 0.55);
+}
+.curtain-index:empty { display: none; }
+.curtain-label {
+  font-family: var(--display); font-weight: 300; letter-spacing: -0.05em; line-height: 1;
+  font-size: clamp(2.8rem, 7.5vw, 6.4rem); padding: 0 0.04em 0.06em;
+  background: var(--g-ground); -webkit-background-clip: text; background-clip: text; color: transparent;
 }

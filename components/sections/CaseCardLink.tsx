@@ -12,7 +12,7 @@ const screen = (file: string, alt: string, h = 844, crop = false): Screen => ({ 
 
 function Phone({ s, hero = false }: { s: Screen; hero?: boolean }) {
   return (
-    <figure className={`cs-phone ${hero ? "is-hero" : ""} ${s.crop ? "is-crop" : ""}`} data-pixel>
+    <figure className={`cs-phone ${hero ? "is-hero" : ""} ${s.crop ? "is-crop" : ""}`} data-reveal>
       <Image src={s.src} alt={s.alt} width={390} height={s.h ?? 844} sizes="(max-width: 760px) 70vw, 300px" />
     </figure>
   );

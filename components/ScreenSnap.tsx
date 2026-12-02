@@ -5,13 +5,13 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useRouter } from "next/navigation";
 import { store } from "@/lib/store";
 import { navigate, neighbourPage } from "@/lib/navigate";
-import { screenWipe } from "@/lib/pixelWave";
+import { curtain } from "@/lib/curtain";
 
 /*
   Screen-by-screen navigation: the page never free-scrolls.
   One wheel gesture / swipe / arrow key = one screen.
-  - Moving into a different section: a full-screen blue & white pixel wipe covers the page,
-    the page jumps underneath, and the wipe clears.
+  - Moving into a different section: a quick full-screen curtain sweeps over the page,
+    the page jumps underneath, and the curtain lifts.
   - Inside a section marked data-snap="free" (the Motion reel), the wheel scrubs smoothly instead
     of stepping; at its first/last frame a fresh gesture moves on to the neighbouring screen.
   - Past the last screen of a page the wheel moves on to the next page (Home → About → … → Contact);
@@ -31,12 +31,12 @@ const NEXT = new Set(["ArrowDown", "PageDown", " ", "Spacebar"]);
 const PREV = new Set(["ArrowUp", "PageUp"]);
 
 export default function ScreenSnap() {
-  const canvas = useRef<HTMLCanvasElement>(null);
+  const layer = useRef<HTMLDivElement>(null);
   const router = useRouter();
 
   useEffect(() => {
     // Phones and tablets keep native momentum scrolling — screen-by-screen paging fights the finger.
-    // (Links, tiles and "Next" still change page with the pixel wipe; see lib/navigate.ts.)
+    // (Links, tiles and "Next" still change page with the curtain; see lib/navigate.ts.)
     if (window.matchMedia("(hover: none) and (pointer: coarse)").matches) return;
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -116,11 +116,11 @@ export default function ScreenSnap() {
       busy = true;
 
       const crossing = points[from].block !== target.block;
-      if (crossing && !reduce && canvas.current) {
-        screenWipe(canvas.current, to > from, () => {
+      if (crossing && !reduce && layer.current) {
+        curtain(layer.current, to > from, () => {
           lenis.scrollTo(target.y, { immediate: true, force: true });
           ScrollTrigger.update();
-        }).then(finish);
+        }, { quick: true }).then(finish);
       } else {
         lenis.scrollTo(target.y, { duration: reduce ? 0.01 : 1.15, easing: easeInOut, force: true, onComplete: finish });
       }
@@ -255,5 +255,9 @@ export default function ScreenSnap() {
     };
   }, []);
 
-  return <canvas ref={canvas} className="screen-wipe" aria-hidden="true" />;
+  return (
+    <div ref={layer} className="curtain screen-wipe" aria-hidden="true">
+      <div className="curtain-panel" />
+    </div>
+  );
 }

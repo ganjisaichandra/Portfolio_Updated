@@ -115,11 +115,13 @@ export const sphereWords = [
 
 // AI-generated graphic design samples (shown on the oval carousel)
 export const graphics = [
-  { src: "/images/graphics/burger.jpg", title: "Floating Double Cheeseburger", kind: "Food Advertising", alt: "Deconstructed double cheeseburger floating with flying ingredients on a dark backdrop" },
-  { src: "/images/graphics/neural-core.jpg", title: "Luminous Neural Core", kind: "AI Tech Concept", alt: "Glowing glass sphere with neural filaments in a futuristic chamber" },
-  { src: "/images/graphics/candlestick.jpg", title: "Neon Candlestick Sculpture", kind: "Fintech Visual", alt: "Glowing green 3D candlestick chart wrapped in a glass ribbon" },
-  { src: "/images/graphics/geometric-flow.jpg", title: "Geometric Flow", kind: "Abstract Series", alt: "Isometric terracotta and stone architecture poster titled Geometric Flow" },
-  { src: "/images/graphics/serum.jpg", title: "Luxury Serum Still Life", kind: "Beauty Product", alt: "Glass serum bottle on stone with white flowers and water ribbons" },
+  { src: "/images/graphics/mivi-m7-earbuds.jpg", w: 1254, h: 1254, title: "Mivi M7 Earbuds — Copper", kind: "Product Ad", alt: "Copper Mivi M7 earbuds and case floating above two open hands, with feature icons for 3D sound stage, noise cancellation and metallic design" },
+  { src: "/images/graphics/mivi-s180-soundbar.jpg", w: 1600, h: 1600, title: "Mivi S180 Soundbar", kind: "Sale Campaign", alt: "Mivi S180 soundbar and subwoofer with a Big Savings Days badge and an up to 75% off offer" },
+  { src: "/images/graphics/fashion-brand.jpg", w: 1080, h: 1080, title: "Fashion Brand Design", kind: "Brand Poster", alt: "Model in a red suit leaning across a warped green-and-white checkerboard, with bold red BRAND type" },
+  { src: "/images/graphics/mivi-m7-earbuds-blue.jpg", w: 1254, h: 1254, title: "Mivi M7 Earbuds — Blue", kind: "Product Ad", alt: "Glossy blue Mivi M7 earbuds and case glowing against a deep blue backdrop, with feature icons for 3D sound stage, noise cancellation and metallic design" },
+  { src: "/images/graphics/microsoft-student-chapter.jpg", w: 595, h: 842, title: "Microsoft Student Chapter Launch", kind: "Event Poster", alt: "Purple poster inviting students to the Microsoft Learn Student Chapter inauguration at NIT Andhra Pradesh" },
+  { src: "/images/graphics/mivi-social-posts.jpg", w: 1440, h: 640, title: "Mivi Social Media Posts", kind: "Social Campaign", alt: "Three Mivi Big Savings Days social posts for a soundbar and two pairs of earbuds on a blue background" },
+  { src: "/images/graphics/mivi-branding.jpg", w: 1440, h: 640, title: "Mivi Branding", kind: "Brand Identity", alt: "Mivi logo on a green badge between sound-wave bars, captioned A Small Branding Project" },
 ];
 
 // Figma Community stats shown on the home grid and the Work page (components/FigmaStats.tsx).

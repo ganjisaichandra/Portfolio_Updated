@@ -169,7 +169,7 @@ function Fintech() {
 
 export default function JobArt({ kind }: { kind: ArtKind }) {
   return (
-    <figure className={`job-art job-art-${kind}`} data-pixel="in">
+    <figure className={`job-art job-art-${kind}`} data-reveal>
       {kind === "ai" ? <AiCreative /> : <Fintech />}
     </figure>
   );

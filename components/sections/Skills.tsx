@@ -38,7 +38,7 @@ export default function Skills() {
         <span>05</span> Skills &amp; Tools
       </div>
       <div className="skills-grid">
-        <div className="sphere-wrap" data-cursor="Drag" data-pixel>
+        <div className="sphere-wrap" data-cursor="Drag" data-reveal>
           {mounted && <SkillSphere active={visible} />}
           <p className="sphere-hint">Drag to spin · hover a skill</p>
         </div>

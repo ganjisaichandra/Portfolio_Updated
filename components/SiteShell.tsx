@@ -4,13 +4,13 @@ import { useEffect } from "react";
 import SmoothScroll from "./SmoothScroll";
 import Cursor from "./Cursor";
 import Nav from "./Nav";
-import PixelWaves from "./PixelWaves";
+import Reveal from "./Reveal";
 import ScreenSnap from "./ScreenSnap";
 import NextPage from "./NextPage";
 import { READY } from "@/lib/navigate";
 
-// Everything a page needs around its content: smooth scrolling, cursor, nav, the pixel
-// reveal effect and screen-by-screen paging. Each page mounts its own shell, so every
+// Everything a page needs around its content: smooth scrolling, cursor, nav, the scroll
+// reveal and screen-by-screen paging. Each page mounts its own shell, so every
 // scroll-driven effect is measured fresh for that page.
 export default function SiteShell({ children, home = false, nav = true }: { children: React.ReactNode; home?: boolean; nav?: boolean }) {
   useEffect(() => {
@@ -28,7 +28,7 @@ export default function SiteShell({ children, home = false, nav = true }: { chil
         {children}
         {!home && <NextPage />}
       </main>
-      <PixelWaves />
+      <Reveal />
       <ScreenSnap />
     </SmoothScroll>
   );

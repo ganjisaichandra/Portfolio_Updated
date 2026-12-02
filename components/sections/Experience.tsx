@@ -57,7 +57,7 @@ export default function Experience() {
               </ul>
               </div>
               {job.image ? (
-                <Photo src={job.image.src} alt={job.image.alt} caption={job.image.caption} className="job-photo" pixel="in" sizes="(max-width: 900px) 100vw, 30vw" />
+                <Photo src={job.image.src} alt={job.image.alt} caption={job.image.caption} className="job-photo" sizes="(max-width: 900px) 100vw, 30vw" />
               ) : (
                 job.art && <JobArt kind={job.art} />
               )}

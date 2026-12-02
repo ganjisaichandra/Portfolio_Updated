@@ -11,11 +11,12 @@ const N = graphics.length;
 
 // The designs as lens-carousel slides (module level so the array is stable between renders)
 const slides: LensSlide[] = graphics.map((g) => ({
-  kicker: `${g.kind} · AI generated`,
+  kicker: g.kind,
   title: g.title,
   caption: g.alt,
   image: g.src,
   alt: g.alt,
+  aspect: g.w / g.h,
 }));
 
 /*
@@ -62,6 +63,7 @@ export default function Graphics() {
         height="100svh"
         bend={0.55}
         cardFill={0.5}
+        fit="natural"
         lift={0}
         onOpen={setOpen}
       />
@@ -70,12 +72,12 @@ export default function Graphics() {
         <div className="gfx-lightbox" role="dialog" aria-modal="true" aria-label={graphics[open].title} onClick={close}>
           <figure onClick={(e) => e.stopPropagation()}>
             <div className="gfx-lightbox-img">
-              <Image src={graphics[open].src} alt={graphics[open].alt} fill sizes="(max-width: 900px) 92vw, 80vh" priority />
+              <Image src={graphics[open].src} alt={graphics[open].alt} width={graphics[open].w} height={graphics[open].h} sizes="(max-width: 900px) 92vw, 80vw" priority />
             </div>
             <figcaption>
               <span>{String(open + 1).padStart(2, "0")} / {String(N).padStart(2, "0")}</span>
               <strong>{graphics[open].title}</strong>
-              <em>{graphics[open].kind} · AI generated</em>
+              <em>{graphics[open].kind}</em>
             </figcaption>
           </figure>
           <button className="gfx-nav prev" aria-label="Previous" onClick={(e) => { e.stopPropagation(); step(-1); }}>←</button>

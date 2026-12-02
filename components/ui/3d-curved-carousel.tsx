@@ -19,6 +19,8 @@ export type LensSlide = {
   /** Photo URL. Portrait (about 4:5) reads best. Remote URLs need CORS. */
   image: string
   alt?: string
+  /** Image width ÷ height, if known up front (used by fit="natural" so cards don't jump when images load). */
+  aspect?: number
 }
 
 export type CurvedLensCarouselProps = {
@@ -37,6 +39,11 @@ export type CurvedLensCarouselProps = {
   font?: string
   /** Card width as a share of the canvas height (cards are 4:5). Default 0.34. */
   cardFill?: number
+  /** Card height ÷ width. Default 1.25 (4:5 portrait); 1 = square. */
+  cardRatio?: number
+  /** "cover" crops each image to fill its card; "contain" shows the whole image on a dark mat;
+   *  "natural" sizes every card to its own image's shape, uncropped. Default "cover". */
+  fit?: "cover" | "contain" | "natural"
   /** Vertical nudge of the card row in clip space (0 = centred). Default 0.15 (0.3 on phones). */
   lift?: number
   /** Stage height. Keep it a definite length; percentages collapse once installed. */
@@ -73,9 +80,9 @@ export function springStep(pos: number, vel: number, target: number, dt: number,
 }
 
 /** Card size in px for a stage of w × h: portrait cards, smaller share of a wide stage. */
-export function cardSize(w: number, h: number, fill = 0.34): [number, number] {
+export function cardSize(w: number, h: number, fill = 0.34, ratio = 1.25): [number, number] {
   const cw = Math.min(w < 640 ? w * 0.56 : w * 0.22, h * fill)
-  return [Math.round(cw), Math.round(cw * 1.25)]
+  return [Math.round(cw), Math.round(cw * ratio)]
 }
 
 /** "01" style counter. */
@@ -101,15 +108,17 @@ const VERT =
 
 const FRAG =
   "precision highp float;" +
-  "uniform sampler2D uTex;uniform vec2 uSize;uniform float uAspect;uniform float uVel;uniform float uIntro;uniform float uShift;uniform float uReady;" +
+  "uniform sampler2D uTex;uniform vec2 uSize;uniform float uAspect;uniform float uVel;uniform float uIntro;uniform float uShift;uniform float uReady;uniform float uFit;" +
   "varying vec2 vUv;varying float vX;" +
   "float box(vec2 q,vec2 b,float r){vec2 d=abs(q)-b+r;return length(max(d,0.))+min(max(d.x,d.y),0.)-r;}" +
   "void main(){" +
   "float a=uSize.x/uSize.y;vec2 uv=vUv-.5;" +
-  "if(uAspect>a)uv.x*=a/uAspect;else uv.y*=uAspect/a;" +
-  "uv=uv/1.12+.5;uv.x+=uShift;" +
+  "if(uFit<.5){if(uAspect>a)uv.x*=a/uAspect;else uv.y*=uAspect/a;uv=uv/1.12+.5;uv.x+=uShift;}" +
+  "else{if(uAspect>a)uv.y*=uAspect/a;else uv.x*=a/uAspect;uv=uv*(uFit>1.5?1.:1.1)+.5;}" +
+  "vec2 e=min(uv,1.-uv);float inImg=uFit<.5||uFit>1.5?1.:smoothstep(0.,.004,min(e.x,e.y));" +
   "float ca=(.0012+.0045*vX*vX)*(1.+abs(uVel)*1.2);" +
   "vec3 c=vec3(texture2D(uTex,uv+vec2(ca,0.)).r,texture2D(uTex,uv).g,texture2D(uTex,uv-vec2(ca,0.)).b);" +
+  "c=mix(vec3(.085,.088,.1),c,inImg);" +
   "c=mix(vec3(.11,.11,.12),c,uReady);" +
   "c*=1.-.42*min(1.,vX*vX);" +
   "float d=box((vUv-.5)*uSize,uSize*.5,14.);" +
@@ -224,6 +233,8 @@ export default function CurvedLensCarousel({
   font = "inherit",
   height = "100svh",
   cardFill = 0.34,
+  cardRatio = 1.25,
+  fit = "cover",
   lift,
   className,
   onChange,
@@ -273,7 +284,7 @@ export default function CurvedLensCarousel({
     gl.enableVertexAttribArray(loc)
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0)
     const u: Uniforms = {}
-    for (const k of ["uRes", "uSize", "uX", "uBend", "uVel", "uIntro", "uTex", "uAspect", "uShift", "uReady", "uLift"]) u[k] = gl.getUniformLocation(prog, k)
+    for (const k of ["uRes", "uSize", "uX", "uBend", "uVel", "uIntro", "uTex", "uAspect", "uShift", "uReady", "uLift", "uFit"]) u[k] = gl.getUniformLocation(prog, k)
     gl.enable(gl.BLEND)
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true)
@@ -285,7 +296,7 @@ export default function CurvedLensCarousel({
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([28, 28, 30, 255]))
       for (const [p, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]])
         gl.texParameteri(gl.TEXTURE_2D, p, v)
-      const entry = { t, aspect: 0.8, ready: false }
+      const entry = { t, aspect: s.aspect ?? 0.8, ready: false }
       const img = new Image()
       if (!s.image.startsWith("data:")) img.crossOrigin = "anonymous"
       img.decoding = "async"
@@ -295,6 +306,7 @@ export default function CurvedLensCarousel({
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img)
         entry.aspect = img.naturalWidth / img.naturalHeight
         entry.ready = true
+        measure()
         kick()
       }
       img.src = s.image
@@ -315,10 +327,44 @@ export default function CurvedLensCarousel({
       dpr = Math.min(2, window.devicePixelRatio || 1)
       canvas.width = Math.round(W * dpr)
       canvas.height = Math.round(H * dpr)
-      ;[cw, ch] = cardSize(W, H, cardFill)
+      ;[cw, ch] = cardSize(W, H, cardFill, cardRatio)
       gap = cw * 0.14
+      measure()
       gl.viewport(0, 0, canvas.width, canvas.height)
       kick()
+    }
+
+    // Per-card size. "natural": each card takes its image's shape at a common height, wide ones capped
+    // in width; otherwise every card is cw × ch.
+    const natural = fit === "natural"
+    const sw = new Float32Array(n), sh = new Float32Array(n)
+    let avgStep = 1
+    function measure() {
+      let sum = 0
+      for (let i = 0; i < n; i++) {
+        if (natural) {
+          const a = tex[i].aspect, hh = cw * 1.1, maxW = Math.min(cw * 1.9, W * 0.86)
+          sw[i] = Math.min(hh * a, maxW)
+          sh[i] = sw[i] / a
+        } else {
+          sw[i] = cw
+          sh[i] = ch
+        }
+        sum += sw[i]
+      }
+      gap = natural ? cw * 0.1 : cw * 0.14
+      avgStep = n ? sum / n + gap : 1
+    }
+    // centre-to-centre distance between neighbouring cards a and a+1
+    const sep = (a: number) => (sw[wrap(a, n)] + sw[wrap(a + 1, n)]) / 2 + gap
+    // x of card i for scroll position p: walk the chain from the card at floor(p)
+    const xOf = (i: number, p: number) => {
+      const k = Math.floor(p), f = p - k
+      const m = Math.round(offsetOf(i, p, n) + f)
+      let x = 0
+      if (m > 0) for (let j = 0; j < m; j++) x += sep(k + j)
+      else for (let j = 1; j <= -m; j++) x -= sep(k - j)
+      return x - f * sep(k)
     }
 
     const draw = () => {
@@ -329,11 +375,12 @@ export default function CurvedLensCarousel({
       gl.uniform1f(u.uBend, bend)
       gl.uniform1f(u.uVel, reduced.matches ? 0 : Math.max(-1, Math.min(1, vel * 0.12)))
       gl.uniform1f(u.uLift, lift ?? (W < 640 ? 0.3 : 0.15))
-      const step = cw + gap
+      gl.uniform1f(u.uFit, fit === "natural" ? 2 : fit === "contain" ? 1 : 0)
       for (let i = 0; i < n; i++) {
         const d = offsetOf(i, pos, n)
-        const x = d * step
-        if (Math.abs(x) > W * 0.5 + step * 1.5) continue
+        const x = xOf(i, pos)
+        if (Math.abs(x) - sw[i] / 2 > W * 0.5 + gap) continue
+        gl.uniform2f(u.uSize, sw[i], sh[i])
         const order = Math.abs(d)
         const t = Math.max(0, Math.min(1, (intro - order * 0.12) / 0.6))
         const e = 1 - Math.pow(1 - t, 3)
@@ -399,7 +446,7 @@ export default function CurvedLensCarousel({
     }
     const onMove = (e: PointerEvent) => {
       if (!dragging) return
-      const step = cw + gap
+      const step = avgStep
       const p = dragPos - (e.clientX - dragX) / step
       const dts = Math.max(1, e.timeStamp - lastT) / 1000
       flick = flick * 0.6 + (-(e.clientX - lastX) / step / dts) * 0.4
@@ -416,8 +463,13 @@ export default function CurvedLensCarousel({
       if (travel < 6 && e.type === "pointerup") {
         // a click: open the centre card, or bring a side card to the centre
         const r = canvas.getBoundingClientRect()
-        const d = Math.round((e.clientX - r.left - W / 2) / (cw + gap))
         pos = dragPos
+        const cx = e.clientX - r.left - W / 2
+        let d = 0, best = Infinity
+        for (let i = 0; i < n; i++) {
+          const dist = Math.abs(cx - xOf(i, pos))
+          if (dist < best) { best = dist; d = Math.round(offsetOf(i, pos, n)) }
+        }
         vel = 0
         if (d === 0) onOpenRef.current?.(wrap(Math.round(pos), n))
         else target = Math.round(pos) + d
@@ -474,7 +526,7 @@ export default function CurvedLensCarousel({
       gl.deleteBuffer(buf)
       gl.deleteProgram(prog)
     }
-  }, [n, slides, bend, cardFill, lift])
+  }, [n, slides, bend, cardFill, cardRatio, fit, lift])
 
   const slide = slides[index] ?? slides[0]
   if (!slide) return null
