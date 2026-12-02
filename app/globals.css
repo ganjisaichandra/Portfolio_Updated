@@ -2029,3 +2029,111 @@ body:has(.is-page > .contact) .nav-cta.pill-btn .pill-btn-icon { background: #07
   .cfield input, .cfield textarea { font-size: 16px; } /* 16px stops iOS zooming on focus */
   .cform-send { width: 100%; justify-content: space-between; }
 }
+
+/* ---------- AI Graphic Design: 3D ellipse carousel ---------- */
+.is-page .gfx { min-height: 100svh; display: flex; flex-direction: column; padding-bottom: clamp(22px, 4vh, 40px); }
+.is-page .gfx .section-label { margin-bottom: clamp(14px, 2.2vh, 22px); }
+.gfx-head { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 10px 40px; }
+.gfx-head .section-label { grid-column: 1 / -1; }
+.gfx-head .gfx-title { position: static; transform: none; text-align: left; pointer-events: auto; margin: 0; z-index: auto;
+  font-size: clamp(2.2rem, min(4.6vw, 8vh), 4.4rem); line-height: 1; text-shadow: none; }
+.gfx-head .gfx-title span, .gfx-head .gfx-title em { display: inline; }
+.gfx-sub { max-width: 360px; text-align: right; font-size: 0.92rem; line-height: 1.5; }
+
+.is-page .gfx-carousel { flex: 1 1 auto; height: auto; min-height: 420px; margin-top: 0; overflow: visible;
+  perspective: 2400px; perspective-origin: 50% -30%; }
+.gfx-carousel::after { display: none; }
+.gfx::before { top: 58%; width: min(1200px, 120vw); aspect-ratio: 2.4;
+  background: radial-gradient(closest-side, rgba(255, 138, 61, 0.24), rgba(142, 107, 216, 0.16) 55%, transparent); }
+.gfx-scene { position: absolute; left: 50%; top: 44%; width: 0; height: 0; transform-style: preserve-3d; }
+.gfx-ring { position: absolute; left: 0; top: 0; transform-style: preserve-3d; will-change: transform; }
+.gfx-carousel .gfx-card { left: 0; top: 0; width: clamp(140px, min(14vw, 25vh), 236px); aspect-ratio: 4 / 5; border-radius: 22px;
+  transform: translate(-50%, -50%) rotateY(var(--a, 0deg)) translateZ(var(--r, 400px)); backface-visibility: visible; filter: none;
+  will-change: opacity; transition: box-shadow 0.4s;
+  box-shadow: 0 40px 60px -30px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(255, 255, 255, 0.14) inset,
+    0 0 calc(var(--d, 0) * var(--d, 0) * 60px) calc(var(--d, 0) * -8px) rgba(255, 138, 61, 0.45); }
+.gfx-carousel .gfx-card::before { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.04) 30%, transparent 52%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32); }
+.gfx-carousel .gfx-card::after { z-index: 1; opacity: calc(var(--shade, 0) * 0.62); }
+@media (hover: hover) and (min-width: 701px) {
+  .gfx-carousel .gfx-card { -webkit-box-reflect: below 14px linear-gradient(transparent 72%, rgba(255, 255, 255, 0.16)); }
+}
+/* soft glowing floor the ring stands on */
+.gfx-floor { position: absolute; left: 50%; top: calc(44% + var(--r, 400px) * 0.32); width: calc(var(--r, 400px) * 2.5); height: 140px;
+  transform: translate(-50%, -10%); border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255, 138, 61, 0.22), rgba(183, 176, 240, 0.08) 60%, transparent); filter: blur(18px); }
+
+.gfx-caption { position: relative; z-index: 5; padding-top: 18px; grid-template-columns: auto 1fr auto; }
+.gfx-end { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+.gfx-ctrl { display: flex; align-items: center; gap: 14px; }
+.gfx-arrow { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; cursor: pointer;
+  background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.2); color: #fff;
+  transition: background 0.3s, border-color 0.3s, transform 0.3s var(--ease); }
+.gfx-arrow svg { width: 18px; height: 18px; }
+.gfx-arrow:hover { background: #fff; color: #07060B; border-color: #fff; transform: scale(1.06); }
+.gfx-arrow:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+.gfx-dots { display: flex; align-items: center; gap: 2px; }
+.gfx-dots button { position: relative; width: 22px; height: 22px; padding: 0; border: 0; background: none; cursor: pointer; transition: width 0.5s var(--ease); }
+.gfx-dots button::after { content: ""; position: absolute; left: 3px; right: 3px; top: 50%; height: 3px; margin-top: -1.5px; border-radius: 3px;
+  background: rgba(255, 255, 255, 0.22); transition: background 0.4s; }
+.gfx-dots button:hover::after { background: rgba(255, 255, 255, 0.5); }
+.gfx-dots button.on { width: 40px; }
+.gfx-dots button.on::after { background: linear-gradient(90deg, var(--orange), var(--lav)); }
+@media (max-width: 700px) {
+  .gfx-head { grid-template-columns: 1fr; }
+  .gfx-head .gfx-title { font-size: clamp(2rem, 10vw, 2.8rem); }
+  .gfx-sub { text-align: left; }
+  .is-page .gfx-carousel { min-height: 400px; perspective: 1200px; }
+  .gfx-carousel .gfx-card { width: 42vw; border-radius: 18px; }
+  .gfx-caption { grid-template-columns: auto 1fr; }
+  .gfx-end { grid-column: 1 / -1; align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) { .gfx-dots button, .gfx-dots button::after { transition: none; } }
+.is-page .gfx-carousel { perspective: 2200px; perspective-origin: 50% -70%; }
+.gfx-scene { top: 40%; }
+.gfx-floor { top: calc(40% + var(--r, 400px) * 0.38); }
+@media (max-width: 700px) {
+  .is-page .gfx-carousel { perspective: 1100px; perspective-origin: 50% -60%; }
+  .gfx-carousel .gfx-card { width: 32vw; }
+}
+.is-page .gfx-carousel { perspective: 2600px; perspective-origin: 50% -35%; }
+.gfx-scene { top: 47%; }
+.gfx-floor { top: calc(47% + var(--r, 400px) * 0.3); }
+.gfx-carousel .gfx-card { width: clamp(120px, min(11.5vw, 21vh), 200px); }
+@media (max-width: 700px) {
+  .is-page .gfx-carousel { perspective: 1300px; perspective-origin: 50% -30%; min-height: 380px; }
+  .gfx-carousel .gfx-card { width: 27vw; border-radius: 14px; }
+}
+
+/* ---------- AI Graphic Design: curved-lens WebGL carousel ----------
+   Three bands on the site grid: label row under the nav, the card stage, and one bottom row
+   (caption left, controls right). Left/right edges = --pad, the same edges as the nav pill and
+   "Let's talk" button, so every page lines up. */
+.gfx-lens { position: relative; z-index: 2;
+  --lens-top: clamp(104px, 13vh, 128px);              /* label row */
+  --lens-stage-top: calc(var(--lens-top) + 36px);     /* cards start below the label */
+  --lens-foot: clamp(28px, 5vh, 48px);                /* bottom margin of the caption row */
+  --lens-stage-bottom: calc(var(--lens-foot) + clamp(176px, 25vh, 224px)); /* room for the caption */
+}
+.gfx-lens .clc-top { left: var(--pad); right: var(--pad); top: var(--lens-top); opacity: 1; color: var(--muted); font-size: 0.75rem; letter-spacing: 0.16em; }
+.gfx-lens .clc-top b { color: var(--text); font-weight: 600; }
+.gfx-lens .clc-canvas { inset: auto 0 auto 0; top: var(--lens-stage-top); height: calc(100% - var(--lens-stage-top) - var(--lens-stage-bottom)); }
+.gfx-lens .clc-copy { left: var(--pad); bottom: var(--lens-foot); max-width: min(680px, 56%); }
+.gfx-lens .clc-kicker { font-size: 0.72rem; letter-spacing: 0.18em; opacity: 1; color: var(--muted); margin-bottom: 12px; }
+.gfx-lens .clc-title { color: #fff; font-size: clamp(32px, min(3.8vw, 6.2vh), 58px); line-height: 1.02; letter-spacing: -0.03em; font-weight: 500; }
+.gfx-lens .clc-line { padding-bottom: 0.1em; }
+.gfx-lens .clc-cap { margin-top: 12px; max-width: 46ch; font-size: 0.95rem; }
+.gfx-lens .clc-in .clc-cap { opacity: 1; color: var(--ink-2); }
+.gfx-lens .clc-ctl { right: var(--pad); bottom: var(--lens-foot); gap: 14px; }
+.gfx-lens .clc-count { font-size: 0.8rem; letter-spacing: 0.14em; }
+.gfx-lens .clc-bar { width: 148px; }
+@media (max-width: 640px) {
+  .gfx-lens { --lens-top: 96px; --lens-stage-top: 124px; --lens-foot: 24px; --lens-stage-bottom: 300px; }
+  .gfx-lens .clc-top span { display: none; }
+  .gfx-lens .clc-copy { left: var(--pad); right: var(--pad); max-width: none; bottom: calc(var(--lens-foot) + 72px); }
+  .gfx-lens .clc-title { font-size: clamp(28px, 8.4vw, 38px); }
+  .gfx-lens .clc-cap { font-size: 0.9rem; }
+  .gfx-lens .clc-ctl { left: var(--pad); right: var(--pad); }
+  .gfx-lens .clc-bar { width: auto; flex: 1; margin: 0 16px; }
+}
