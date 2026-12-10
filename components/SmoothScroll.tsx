@@ -13,8 +13,19 @@ ScrollTrigger.config({ ignoreMobileResize: true });
 export default function SmoothScroll({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    // Native scrolling is off (ScreenSnap moves the page one screen at a time), so no touch normalising.
-    const lenis = new Lenis({ lerp: reduce ? 1 : 0.09, smoothWheel: !reduce });
+    // Free, smooth scrolling: wheel and trackpad input glide on an exponential ease-out, so the page
+    // follows your hand and settles softly (trackpad momentum included). Touch devices keep their own
+    // native momentum scrolling. Nested scroll areas (the message box) scroll on their own.
+    const lenis = new Lenis({
+      duration: 1.25,
+      easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: !reduce,
+      wheelMultiplier: 0.9,
+      touchMultiplier: 1.4,
+      syncTouch: false,
+      allowNestedScroll: true,
+      anchors: true,
+    });
     store.lenis = lenis;
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
     // arrived by scrolling up from the next page: open this one at its bottom, otherwise at its top.

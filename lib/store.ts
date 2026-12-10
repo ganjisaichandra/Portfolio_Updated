@@ -22,6 +22,6 @@ export const store = {
 
 export function scrollToTarget(target: string | number) {
   if (store.snapTo) return store.snapTo(target);
-  if (store.lenis) store.lenis.scrollTo(target, { duration: 1.6 });
+  if (store.lenis) store.lenis.scrollTo(target, { duration: 1.6, easing: (t) => 1 - Math.pow(1 - t, 4) });
   else if (typeof target === "string") document.querySelector(target)?.scrollIntoView({ behavior: "smooth" });
 }

@@ -44,7 +44,7 @@ export default function Skills() {
         </div>
         <div className="skills-list">
           {Object.entries(skills).map(([group, items]) => (
-            <div className="skill-group" key={group}>
+            <div className="skill-group" key={group} data-camera="soft">
               <h4>{group}</h4>
               <ul className="chips">
                 {items.map((s) => (

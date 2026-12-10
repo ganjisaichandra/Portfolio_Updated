@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Experience — G. S. V. Sai Chandra"
 
 export default function Page() {
   return (
-    <SiteShell nav={false}>
+    <SiteShell>
       <Experience />
     </SiteShell>
   );

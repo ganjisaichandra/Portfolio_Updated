@@ -33,7 +33,7 @@ export default function ContactForm() {
   };
 
   return (
-    <form className="cform" onSubmit={submit} noValidate={false}>
+    <form className="cform" onSubmit={submit} noValidate={false} data-camera="soft">
       <div className="cform-head">
         <h3>Send a message</h3>
         <p>It lands straight in my inbox channel. I usually reply within a day.</p>

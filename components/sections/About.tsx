@@ -53,7 +53,7 @@ export default function About() {
           sizes="(max-width: 900px) 100vw, 34vw"
         />
         <div className="about-content">
-        <h2 className="about-lead">
+        <h2 className="about-lead" data-camera="soft">
           {lead.split(" ").map((w, i) => (
             <span key={i} className={`w ${highlight.has(w) ? "hl" : ""}`}>
               {w}{" "}

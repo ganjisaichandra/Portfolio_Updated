@@ -54,7 +54,7 @@ export default function Contact() {
           <span>06</span> Contact
         </div>
         <div className="contact-grid">
-        <h2 className="contact-title">
+        <h2 className="contact-title" data-camera="soft">
           <span className="ln"><span>Have a project</span></span>
           <span className="ln"><span>in mind?</span></span>
           <span className="ln"><span><em>Let&apos;s talk.</em></span></span>

@@ -9,12 +9,15 @@ import { store } from "@/lib/store";
 import { navigate, pages } from "@/lib/navigate";
 import { profile } from "@/lib/data";
 
-const links = pages.map((p) => [p.label, p.href] as const);
+// Home first, then the six sections in site order
+const links = [["Home", "/"] as const, ...pages.map((p) => [p.label, p.href] as const)];
+const isActive = (path: string, href: string) => (href === "/" ? path === "/" : path === href || path.startsWith(href + "/"));
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
   const menu = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLElement>(null);
+  const header = useRef<HTMLElement>(null);
   const router = useRouter();
   const path = usePathname();
 
@@ -27,6 +30,8 @@ export default function Nav() {
         ticking = false;
         const max = document.documentElement.scrollHeight - window.innerHeight;
         if (bar.current) bar.current.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
+        // once the page moves, a dark band fades in behind the nav so links never sit on top of content
+        header.current?.classList.toggle("is-scrolled", window.scrollY > 12);
       });
     };
     onScroll();
@@ -71,16 +76,16 @@ export default function Nav() {
 
   return (
     <>
-      <header className={`nav ${open ? "open" : ""}`}>
+      <header ref={header} className={`nav ${open ? "open" : ""}`}>
         <div className="nav-pill">
-          <a href="/" className="logo" onClick={(e) => go(e, "/")} aria-label="Sai Chandra — all tiles">
+          <a href="/" className="logo" onClick={(e) => go(e, "/")} aria-label="Home">
             <span className="logo-mark">
               <Image src="/images/avatar.jpg" alt="" width={68} height={68} priority />
             </span>
           </a>
           <nav className="nav-links" aria-label="Primary">
-            {links.slice(0, 6).map(([label, href]) => (
-              <a key={href} href={href} onClick={(e) => go(e, href)} className={path === href || path.startsWith(href + "/") ? "active" : undefined} aria-current={path === href ? "page" : undefined}>
+            {links.map(([label, href]) => (
+              <a key={href} href={href} onClick={(e) => go(e, href)} className={isActive(path, href) ? "active" : undefined} aria-current={path === href ? "page" : undefined}>
                 {label}
               </a>
             ))}
@@ -119,10 +124,18 @@ export default function Nav() {
       <div id="site-menu" ref={menu} className={`menu ${open ? "open" : ""}`} aria-hidden={!open}>
         <nav className="menu-list" aria-label="Menu">
           {links.map(([label, href], i) => (
-            <a key={href} href={href} onClick={(e) => go(e, href)} tabIndex={open ? 0 : -1}>
+            <a
+              key={href}
+              href={href}
+              onClick={(e) => go(e, href)}
+              tabIndex={open ? 0 : -1}
+              className={isActive(path, href) ? "active" : undefined}
+              aria-current={path === href ? "page" : undefined}
+            >
               <span className="menu-link">
-                <sup>0{i + 1}</sup>
+                <sup>{i === 0 ? "—" : `0${i}`}</sup>
                 {label}
+                {isActive(path, href) && <em className="menu-here">You&apos;re here</em>}
               </span>
             </a>
           ))}

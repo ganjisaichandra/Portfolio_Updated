@@ -66,7 +66,7 @@ export const projects = [
     kicker: "Zanskar · Product Design · 2026",
     desc: "Orders, Wealth Dashboard, IPO, Mutual Funds & Commodities across mobile, web and tablet — backed by a reusable design system.",
     tags: ["Product Design", "Design System", "Dashboards"],
-    href: profile.links.behance,
+    href: "/work/fintech", // internal case-study page
     visual: "fintech",
     color: "#1B1736",
   },

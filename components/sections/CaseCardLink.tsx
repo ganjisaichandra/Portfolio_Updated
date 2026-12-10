@@ -1,5 +1,6 @@
 "use client";
 
+import CaseCrumb from "../CaseCrumb";
 import Image from "next/image";
 
 // CardLink case study (from the standalone case-study page), rebuilt in the portfolio's style.
@@ -99,6 +100,7 @@ export default function CaseCardLink() {
   return (
     <article className="section cs" aria-labelledby="cs-title">
       {/* ---------- hero ---------- */}
+      <CaseCrumb title="CardLink" />
       <header className="cs-hero">
         <div className="section-label"><span>01</span> Case study · Product design + Product management</div>
         <h1 id="cs-title" className="cs-title">
@@ -114,7 +116,7 @@ export default function CaseCardLink() {
           <div><dt>Tools</dt><dd>Figma, Figma AI agent, Claude</dd></div>
           <div><dt>Deliverables</dt><dd>MVP scope, user flow, 14 screens, design system</dd></div>
         </dl>
-        <div className="cs-hero-phones">
+        <div className="cs-hero-phones" data-camera="soft">
           <Phone s={screen("onb-1.png", "Onboarding screen: Never carry cards again")} hero />
           <Phone s={screen("home.png", "Home screen with the metal business card, QR code and weekly stats")} hero />
           <Phone s={screen("contact-detail.png", "Contact detail screen with notes and AI follow-up")} hero />
@@ -122,7 +124,7 @@ export default function CaseCardLink() {
       </header>
 
       {/* ---------- problem ---------- */}
-      <section className="cs-block cs-split">
+      <section data-camera className="cs-block cs-split">
         <div>
           <p className="cs-eyebrow">The problem</p>
           <h2 className="cs-h2">Cards get collected. Connections get lost.</h2>
@@ -139,7 +141,7 @@ export default function CaseCardLink() {
       </section>
 
       {/* ---------- users ---------- */}
-      <section className="cs-block">
+      <section data-camera className="cs-block">
         <p className="cs-eyebrow">Who it&apos;s for</p>
         <h2 className="cs-h2">Two people in every exchange</h2>
         <p className="cs-sub">The sharer uses the app. The receiver may never install it, so their side has to work in a browser.</p>
@@ -151,7 +153,7 @@ export default function CaseCardLink() {
       </section>
 
       {/* ---------- strategy ---------- */}
-      <section className="cs-block">
+      <section data-camera className="cs-block">
         <p className="cs-eyebrow">Product strategy</p>
         <h2 className="cs-h2">One loop to prove first</h2>
         <p className="cs-sub">Share a card, the receiver saves it, the sharer sees it landed. Everything else waits until that loop works.</p>
@@ -179,7 +181,7 @@ export default function CaseCardLink() {
 
       {/* ---------- features ---------- */}
       {features.map((f) => (
-        <section key={f.n} className={`cs-block cs-feature ${f.feature ? "is-band" : ""}`}>
+        <section key={f.n} data-camera className={`cs-block cs-feature ${f.feature ? "is-band" : ""}`}>
           <div className="cs-feature-head">
             <div>
               <span className="cs-num">{f.n}</span>
@@ -194,7 +196,7 @@ export default function CaseCardLink() {
       ))}
 
       {/* ---------- design system ---------- */}
-      <section className="cs-block">
+      <section data-camera className="cs-block">
         <p className="cs-eyebrow">App design system</p>
         <h2 className="cs-h2">Quiet luxury, built from tokens</h2>
         <p className="cs-sub">A black metal card is the hero of every screen. Everything around it stays calm, so the card does the talking.</p>
@@ -215,7 +217,7 @@ export default function CaseCardLink() {
       </section>
 
       {/* ---------- outcome ---------- */}
-      <section className="cs-block cs-split">
+      <section data-camera className="cs-block cs-split">
         <div>
           <p className="cs-eyebrow">Outcome</p>
           <h2 className="cs-h2">A complete concept, ready to test</h2>

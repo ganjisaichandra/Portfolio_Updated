@@ -5,12 +5,12 @@ import SmoothScroll from "./SmoothScroll";
 import Cursor from "./Cursor";
 import Nav from "./Nav";
 import Reveal from "./Reveal";
-import ScreenSnap from "./ScreenSnap";
+import Camera from "./Camera";
 import NextPage from "./NextPage";
 import { READY } from "@/lib/navigate";
 
 // Everything a page needs around its content: smooth scrolling, cursor, nav, the scroll
-// reveal and screen-by-screen paging. Each page mounts its own shell, so every
+// reveal. Each page mounts its own shell, so every
 // scroll-driven effect is measured fresh for that page.
 export default function SiteShell({ children, home = false, nav = true }: { children: React.ReactNode; home?: boolean; nav?: boolean }) {
   useEffect(() => {
@@ -29,7 +29,7 @@ export default function SiteShell({ children, home = false, nav = true }: { chil
         {!home && <NextPage />}
       </main>
       <Reveal />
-      <ScreenSnap />
+      <Camera />
     </SmoothScroll>
   );
 }

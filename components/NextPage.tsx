@@ -19,10 +19,10 @@ export default function NextPage() {
   if (path === "/contact") return null; // the footer closes that page
 
   return (
-    <nav className="next-page" aria-label="Continue">
-      <a href="/" className="next-tile next-home" onClick={(e) => go(e, "/")} data-cursor="Grid">
+    <nav className="next-page" aria-label="Continue" data-camera="soft">
+      <a href="/" className="next-tile next-home" onClick={(e) => go(e, "/")} data-cursor="Home">
         <small>Back to</small>
-        <span>All tiles</span>
+        <span>Home</span>
         <i className="next-grid" aria-hidden="true">{Array.from({ length: 9 }, (_, k) => <b key={k} />)}</i>
       </a>
       {next && (
