@@ -11,6 +11,8 @@ export const store = {
   snapTo: null as ((target: string | number) => void) | null,
   // set before scrolling back to the previous page, so it opens at its bottom
   arriveAt: null as "end" | null,
+  // set before going home from another page, so the ride opens at that city (a STOPS id)
+  rideTo: null as string | null,
   // Driven by GSAP in the Hero, read by the PixelField shader
   pixel: {
     intro: 1, // 1 = field fully dissolved (before load), 0 = fully built

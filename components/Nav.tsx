@@ -6,12 +6,14 @@ import { gsap } from "gsap";
 import Magnetic from "./Magnetic";
 import { usePathname, useRouter } from "next/navigation";
 import { store } from "@/lib/store";
-import { navigate, pages } from "@/lib/navigate";
+import { HREF_FOR, RIDE_AT, STOP_FOR, goToStop, pages } from "@/lib/navigate";
 import { profile } from "@/lib/data";
 
 // Home first, then the six sections in site order
 const links = [["Home", "/"] as const, ...pages.map((p) => [p.label, p.href] as const)];
-const isActive = (path: string, href: string) => (href === "/" ? path === "/" : path === href || path.startsWith(href + "/"));
+// on the home page the active link follows the city on screen; on a case study, Work is active
+const isActive = (path: string, href: string, at: string) =>
+  path === "/" ? HREF_FOR[at] === href : href !== "/" && (path === href || path.startsWith(href + "/"));
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
@@ -20,6 +22,12 @@ export default function Nav() {
   const header = useRef<HTMLElement>(null);
   const router = useRouter();
   const path = usePathname();
+  const [at, setAt] = useState("start");
+  useEffect(() => {
+    const onAt = (e: Event) => setAt((e as CustomEvent<string>).detail);
+    window.addEventListener(RIDE_AT, onAt);
+    return () => window.removeEventListener(RIDE_AT, onAt);
+  }, []);
 
   useEffect(() => {
     let ticking = false;
@@ -70,8 +78,8 @@ export default function Nav() {
   const go = (e: React.MouseEvent, href: string) => {
     e.preventDefault();
     setOpen(false);
-    // let the menu start closing, then change page with the curtain
-    setTimeout(() => navigate(router, href), 50);
+    // every link is a city on the ride: let the menu start closing, then ride (or go home) there
+    setTimeout(() => goToStop(router, STOP_FOR[href] ?? "start"), 50);
   };
 
   return (
@@ -85,7 +93,7 @@ export default function Nav() {
           </a>
           <nav className="nav-links" aria-label="Primary">
             {links.map(([label, href]) => (
-              <a key={href} href={href} onClick={(e) => go(e, href)} className={isActive(path, href) ? "active" : undefined} aria-current={path === href ? "page" : undefined}>
+              <a key={href} href={href} onClick={(e) => go(e, href)} className={isActive(path, href, at) ? "active" : undefined} aria-current={isActive(path, href, at) ? "location" : undefined}>
                 {label}
               </a>
             ))}
@@ -129,13 +137,13 @@ export default function Nav() {
               href={href}
               onClick={(e) => go(e, href)}
               tabIndex={open ? 0 : -1}
-              className={isActive(path, href) ? "active" : undefined}
-              aria-current={path === href ? "page" : undefined}
+              className={isActive(path, href, at) ? "active" : undefined}
+              aria-current={isActive(path, href, at) ? "location" : undefined}
             >
               <span className="menu-link">
                 <sup>{i === 0 ? "—" : `0${i}`}</sup>
                 {label}
-                {isActive(path, href) && <em className="menu-here">You&apos;re here</em>}
+                {isActive(path, href, at) && <em className="menu-here">You&apos;re here</em>}
               </span>
             </a>
           ))}

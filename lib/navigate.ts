@@ -2,6 +2,8 @@
 
 import { curtain } from "./curtain";
 import { projects } from "./data";
+import { store } from "./store";
+import { STOPS } from "./ride";
 
 // Page-to-page navigation with the full-screen curtain:
 // close the curtain → push the new route → wait until the new page has mounted → lift it.
@@ -45,8 +47,9 @@ export function navigate(router: Router, href: string) {
   // the curtain shows where you're going: "02 Experience", "Home", "Case study CardLink"
   const i = pages.findIndex((p) => p.href === href);
   const caseStudy = href.startsWith("/work/");
-  const label = i >= 0 ? pages[i].label : caseStudy ? projects.find((p) => p.href === href)?.title ?? "Case study" : "Home";
-  const index = i >= 0 ? String(i + 1).padStart(2, "0") : caseStudy ? "Case study" : "";
+  const city = href === "/" && store.rideTo ? STOPS.find((s) => s.id === store.rideTo) : undefined;
+  const label = city ? city.city : i >= 0 ? pages[i].label : caseStudy ? projects.find((p) => p.href === href)?.title ?? "Case study" : "Home";
+  const index = city ? "Ride to" : i >= 0 ? String(i + 1).padStart(2, "0") : caseStudy ? "Case study" : "";
   curtain(layer, true, () =>
     new Promise<void>((resolve) => {
       const done = () => {
@@ -60,4 +63,31 @@ export function navigate(router: Router, href: string) {
     }),
     { label, index }
   ).finally(() => (busy = false));
+}
+
+/*
+  The home page is the ride, and each old section page is now a city on it. Nav links keep their
+  hrefs (the old URLs redirect to their city, see next.config.ts), but a click rides to the city:
+  on the home page straight away, from a case study by going home first.
+*/
+export const RIDE_GO = "ride:go"; // detail: a STOPS id — ride to that city
+export const RIDE_AT = "ride:at"; // detail: a STOPS id — the city now on screen
+
+export const STOP_FOR: Record<string, string> = {
+  "/": "start", "/about": "about", "/experience": "hawky", "/work": "work",
+  "/graphics": "graphics", "/skills": "skills", "/contact": "contact",
+};
+/** The nav link that a city belongs to (the three jobs all sit under Experience). */
+export const HREF_FOR: Record<string, string> = {
+  start: "/", about: "/about", hawky: "/experience", zanskar: "/experience", nitap: "/experience",
+  work: "/work", skills: "/skills", graphics: "/graphics", contact: "/contact",
+};
+
+export function goToStop(router: Router, id: string) {
+  if (window.location.pathname === "/") {
+    window.dispatchEvent(new CustomEvent(RIDE_GO, { detail: id }));
+    return;
+  }
+  store.rideTo = id;
+  navigate(router, "/");
 }

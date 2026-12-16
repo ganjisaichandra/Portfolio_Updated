@@ -2,6 +2,9 @@
 
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
+import { animate, createDrawable } from "animejs";
+import Scribble from "../anime/Scribble";
+import { motionOK } from "@/lib/motion";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { navigate } from "@/lib/navigate";
@@ -110,6 +113,29 @@ export default function Work() {
     return () => ctx.revert();
   }, []);
 
+  // anime.js: an outline draws itself around the card while the mouse is over it, and un-draws on leave
+  const outline = (card: HTMLElement, show: boolean) => {
+    if (!motionOK()) return;
+    const inner = card.querySelector<HTMLElement>(".project-inner");
+    const svg = card.querySelector<SVGSVGElement>(".project-outline");
+    const rect = svg?.querySelector("rect");
+    if (!inner || !svg || !rect) return;
+    if (show) {
+      // size the rectangle to the card each time, so it fits after any resize
+      const w = inner.offsetWidth, h = inner.offsetHeight;
+      const r = parseFloat(getComputedStyle(inner).borderTopLeftRadius) || 0;
+      svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+      Object.entries({ x: 1, y: 1, width: w - 2, height: h - 2, rx: Math.max(r - 1, 0) }).forEach(([k, v]) => rect.setAttribute(k, `${v}`));
+    }
+    const [line] = createDrawable(rect);
+    animate(line, show
+      ? { draw: ["0 0", "0 1"], duration: 900, ease: "inOut(3)" }
+      : { draw: "1 1", duration: 500, ease: "in(2)" });
+  };
+  const onEnter = (e: React.PointerEvent<HTMLAnchorElement>) => {
+    if (e.pointerType === "mouse") outline(e.currentTarget, true);
+  };
+
   // Mouse tilt + parallax layers inside each card
   const onMove = (e: React.PointerEvent<HTMLAnchorElement>) => {
     const card = e.currentTarget;
@@ -128,6 +154,7 @@ export default function Work() {
     const card = e.currentTarget;
     gsap.to(card.querySelector(".project-inner"), { rotateX: 0, rotateY: 0, duration: 1, ease: "elastic.out(1, 0.5)" });
     gsap.to(card.querySelectorAll("[data-depth]"), { x: 0, y: 0, duration: 1, ease: "elastic.out(1, 0.5)" });
+    if (e.pointerType === "mouse") outline(card, false);
   };
 
   return (
@@ -137,7 +164,7 @@ export default function Work() {
           <span>03</span> Selected Work
         </div>
         <h2 className="work-title">
-          Things I&apos;ve <em>designed</em>
+          Things I&apos;ve <em className="scribble-host">designed<Scribble /></em>
           <br /> &amp; shipped.
         </h2>
         <div className="work-progress"><i /></div>
@@ -153,6 +180,7 @@ export default function Work() {
             className="project"
             data-cursor={p.href.startsWith("/") ? "Read" : "View ↗"}
             style={{ ["--accent-c" as string]: p.color }}
+            onPointerEnter={onEnter}
             onPointerMove={onMove}
             onPointerLeave={onLeave}
           >
@@ -161,6 +189,7 @@ export default function Work() {
                 <Visual kind={p.visual} />
                 <div className="shine" />
               </div>
+              <svg className="project-outline" aria-hidden="true" focusable="false"><rect /></svg>
               <div className="project-info">
                 <span className="project-num">0{i + 1}</span>
                 <span className="project-kicker">{p.kicker}</span>

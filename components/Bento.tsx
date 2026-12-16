@@ -1,9 +1,13 @@
 "use client";
 
+import { useEffect } from "react";
 import Image from "next/image";
+import { createDraggable, utils } from "animejs";
 import { useRouter } from "next/navigation";
 import { FigmaStatTile } from "./FigmaStats";
+import Scribble from "./anime/Scribble";
 import { navigate } from "@/lib/navigate";
+import { finePointer, motionOK } from "@/lib/motion";
 import { experience, figmaCommunity, graphics, profile, projects, skills } from "@/lib/data";
 
 // The home page: the whole site as one screen of tiles. Every tile opens its own page.
@@ -56,8 +60,49 @@ function Tile({
 
 const allSkills = [...skills.Design, ...skills.Tools, ...skills.Development];
 
+// anime.js: with a mouse, every tile can be grabbed and flung. It leans in the direction it's pulled
+// and springs back into its place in the grid when let go. A click that didn't move still opens the tile.
+function useFlingTiles() {
+  useEffect(() => {
+    if (!motionOK() || !finePointer()) return;
+    const grid = document.querySelector<HTMLElement>(".bento");
+    if (!grid) return;
+    let moved = false;
+    const draggables = [...grid.querySelectorAll<HTMLElement>(".tile-slot")].map((slot) =>
+      createDraggable(slot, {
+        snap: [0], // the only resting place is home
+        cursor: false, // the site's own cursor stays in charge
+        releaseStiffness: 190,
+        releaseDamping: 11,
+        onGrab: () => { moved = false; },
+        onDrag: (d) => { moved = true; d.$target.classList.add("is-flung"); },
+        onUpdate: (d) => {
+          if (d.$target.classList.contains("is-flung")) utils.set(d.$target, { rotate: utils.clamp(d.x * 0.035, -9, 9) });
+        },
+        onSettle: (d) => {
+          d.$target.classList.remove("is-flung");
+          utils.set(d.$target, { rotate: 0 });
+        },
+      })
+    );
+    // a drag must not also open the tile
+    const guard = (e: MouseEvent) => {
+      if (!moved) return;
+      moved = false;
+      e.preventDefault();
+      e.stopPropagation();
+    };
+    grid.addEventListener("click", guard, true);
+    return () => {
+      grid.removeEventListener("click", guard, true);
+      draggables.forEach((d) => d.revert());
+    };
+  }, []);
+}
+
 export default function Bento() {
   const current = experience.find((j) => j.current) ?? experience[0];
+  useFlingTiles();
 
   return (
     <section className="bento" aria-label="Sai Chandra — portfolio">
@@ -69,7 +114,7 @@ export default function Bento() {
         </figure>
         <div className="tile-body intro-body">
           <p className="tile-eyebrow">{profile.short} · {profile.role}</p>
-          <h2 className="intro-title">Designing products that feel <em>effortless.</em></h2>
+          <h2 className="intro-title">Designing products that feel <em className="scribble-host">effortless.<Scribble delay={900} /></em></h2>
           <p className="intro-sub">
             I&apos;m {profile.short} — crafting product experiences, design systems and AI-driven motion, from first sketch to shipped pixels.
           </p>

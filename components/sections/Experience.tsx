@@ -5,6 +5,7 @@ import { gsap } from "gsap";
 import { experience } from "@/lib/data";
 import Photo from "../Photo";
 import JobArt from "../JobArt";
+import Scribble from "../anime/Scribble";
 
 // Sticky stacking cards: each card pins, then shrinks & dims as the next slides over it.
 export default function Experience() {
@@ -42,7 +43,7 @@ export default function Experience() {
             <div className="job-inner glass has-photo">
               <div className="job-text">
               <div className="job-head">
-                <span className="job-num">0{i + 1}</span>
+                <span className="job-num scribble-host">0{i + 1}<Scribble shape="ring" /></span>
                 <span className="job-date">{job.date}</span>
                 {job.current && <span className="tag-live">● Current</span>}
               </div>
