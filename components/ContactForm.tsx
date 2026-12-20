@@ -37,7 +37,8 @@ function burst(button: HTMLElement) {
 }
 
 // Sends to /api/contact, which forwards the message to a Discord channel.
-export default function ContactForm() {
+// `camera`: swing the form in with the 3D scroll camera. Off on the quick view, where the page should sit still.
+export default function ContactForm({ camera = true }: { camera?: boolean }) {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
   const formRef = useRef<HTMLFormElement>(null);
@@ -87,7 +88,7 @@ export default function ContactForm() {
   };
 
   return (
-    <form ref={formRef} className="cform" onSubmit={submit} noValidate={false} data-camera="soft">
+    <form ref={formRef} className="cform" onSubmit={submit} noValidate={false} data-camera={camera ? "soft" : undefined}>
       <div className="cform-head">
         <h3>Send a message</h3>
         <p>It lands straight in my inbox channel. I usually reply within a day.</p>

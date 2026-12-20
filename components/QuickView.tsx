@@ -151,7 +151,7 @@ export default function QuickView() {
           <p className="q-lead">Have a role or a project in mind? Send a message, or email me directly.</p>
           <a className="q-email" href={`mailto:${profile.email}`}>{profile.email}</a>
         </div>
-        <ContactForm />
+        <ContactForm camera={false} />
       </section>
 
       <GfxViewer index={view} onChange={setView} />
