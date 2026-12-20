@@ -9,6 +9,7 @@ import { updateSound } from "./sound";
 import City from "./world/City";
 import Sky from "./world/Sky";
 import Traffic from "./world/Traffic";
+import Billboards from "./world/Billboards";
 import { Along, DRAW_FROM, DRAW_TO, LANE, ROAD_W, along, inCity, ribbon, rng } from "./world/place";
 import {
   BREAKERS, BREAKER_DEPTH, BREAKER_HEIGHT, RAIN_FROM, RAIN_TO, ROUTE_END, STOPS,
@@ -349,6 +350,7 @@ export default function RideScene({ section, onStop }: { section: React.RefObjec
       <City />
       <Traffic />
       {STOPS.map((_, i) => <Sign key={i} index={i} />)}
+      <Billboards />
       <SpeedBreakers />
       <Moto lane={LANE} />
       <Dust />

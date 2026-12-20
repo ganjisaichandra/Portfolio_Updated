@@ -20,6 +20,13 @@ export function rng(seed: number) {
   };
 }
 
+/** Project billboards in the Work city: digital screens on gantries over the road. */
+const WORK = STOPS.findIndex((st) => st.id === "work");
+export const BILLBOARDS = [
+  { s: stopAt(WORK) + 28, project: "/work/cardlink" },
+  { s: stopAt(WORK) + 50, project: "/work/fintech" },
+];
+
 /** The stretch of road each city's buildings line, as [from, to] distances. */
 export const CITY_ZONES = STOPS.map((_, i) => [stopAt(i) - 2, stopAt(i) + SPACING * 0.64] as const);
 export const inCity = (s: number) => CITY_ZONES.some(([a, b]) => s >= a && s <= b);

@@ -2,6 +2,7 @@
 
 import CaseCrumb from "../CaseCrumb";
 import Image from "next/image";
+import { Annotated, Compare, Glance, Prototype, type CompareData } from "../case/CaseExtras";
 
 // Fintech Trading Platform case study (Zanskar, Jan–Jul 2026), written from the résumé.
 // Screens live in /public/images/fintech (737 × 1476 phone captures). Personal account details
@@ -129,6 +130,11 @@ function Icon({ name }: { name: keyof typeof icons }) {
   );
 }
 
+// Fill these in to show them on the page: a wireframe next to its final screen, and the Figma
+// prototype's share link. Until then the sections stay hidden.
+const compare: CompareData | null = null;
+const prototypeUrl: string | null = null;
+
 export default function CaseFintech() {
   return (
     <article className="section cs cs-fin" aria-labelledby="cs-title">
@@ -176,6 +182,21 @@ export default function CaseFintech() {
           Personal account details in these screens are blurred.
         </p>
       </header>
+
+      <Glance
+        rows={[
+          { label: "Problem", text: "A trading platform asks people to make money decisions quickly, so every journey has to feel trustworthy and easy to follow." },
+          { label: "My role", text: "AI Product Focused UI/UX Designer at Zanskar, working with product managers and developers." },
+          { label: "What I made", text: "Wireframes, high-fidelity UI, prototypes, design-system components and visual assets." },
+          { label: "Result", text: "Improved user flows, information architecture and dashboards for usability, consistency and engagement." },
+        ]}
+        stats={[
+          { value: "11", label: "product areas designed" },
+          { value: "3", label: "platforms: mobile, web, tablet" },
+          { value: "4", label: "themes, one design system" },
+          { value: "7", label: "months, Jan to Jul 2026" },
+        ]}
+      />
 
       {/* ---------- the brief ---------- */}
       <section data-camera className="cs-block cs-split">
@@ -239,6 +260,25 @@ export default function CaseFintech() {
           </div>
         </section>
       ))}
+
+      {/* ---------- a screen, annotated ---------- */}
+      <Annotated
+        eyebrow="Design decisions"
+        title="One menu, every product"
+        sub="Hover or tap a number to see what each part of the account menu does."
+        src="/images/fintech/quick-menu.jpg"
+        alt="Account menu with Profile Settings, One Click Mode, Quicklinks and settings"
+        width={737}
+        height={1476}
+        spots={[
+          { x: 28, y: 9.3, title: "Account controls first", note: "Profile Settings and the One Click Mode toggle sit at the top of the menu." },
+          { x: 57, y: 19.9, title: "Quicklinks to every product", note: "Trading tools and investment products (Option Chain, Commodities, Mutual Funds, G-Sec, ETFs, IPOs) sit in one grid." },
+          { x: 66, y: 51.3, title: "Badges for what is new", note: "Small badges flag new items in a product without adding another screen." },
+          { x: 85, y: 68.4, title: "Settings and help at the bottom", note: "Customise your Home Page, Tutorials and Send feedback sit at the bottom of the same menu." },
+        ]}
+      />
+      {compare && <Compare data={compare} />}
+      {prototypeUrl && <Prototype url={prototypeUrl} title="Tap through the trading app" />}
 
       {/* ---------- process ---------- */}
       <section data-camera className="cs-block">

@@ -2,6 +2,7 @@
 
 import CaseCrumb from "../CaseCrumb";
 import Image from "next/image";
+import { Annotated, Compare, Glance, Prototype, type CompareData } from "../case/CaseExtras";
 
 // CardLink case study (from the standalone case-study page), rebuilt in the portfolio's style.
 // Screens live in /public/images/cardlink (390px-wide phone captures).
@@ -96,6 +97,11 @@ const swatches = [
   { name: "Silver", hex: "#BABABA" },
 ];
 
+// Fill these in to show them on the page: a wireframe next to its final screen, and the Figma
+// prototype's share link. Until then the sections stay hidden.
+const compare: CompareData | null = null;
+const prototypeUrl: string | null = null;
+
 export default function CaseCardLink() {
   return (
     <article className="section cs" aria-labelledby="cs-title">
@@ -122,6 +128,21 @@ export default function CaseCardLink() {
           <Phone s={screen("contact-detail.png", "Contact detail screen with notes and AI follow-up")} hero />
         </div>
       </header>
+
+      <Glance
+        rows={[
+          { label: "Problem", text: "Paper cards from events rarely become saved contacts, and the conversations behind them fade within days." },
+          { label: "My role", text: "Product designer and product manager, solo: scope, flows, UI and design system." },
+          { label: "What I made", text: "An MVP scope with metrics, an end-to-end flow, 14 high-fidelity screens and a tokenised design system." },
+          { label: "Where it is", text: "A complete concept, ready to test with people who attend events." },
+        ]}
+        stats={[
+          { value: "14", label: "high-fidelity screens" },
+          { value: "6", label: "ways to share a card" },
+          { value: "0", label: "apps the receiver needs" },
+          { value: "1", label: "core loop to prove first" },
+        ]}
+      />
 
       {/* ---------- problem ---------- */}
       <section data-camera className="cs-block cs-split">
@@ -194,6 +215,24 @@ export default function CaseCardLink() {
           </div>
         </section>
       ))}
+
+      {/* ---------- a screen, annotated ---------- */}
+      <Annotated
+        eyebrow="Design decisions"
+        title="Inside the share sheet"
+        sub="Hover or tap a number to see why each part is there."
+        src={S("share.png")}
+        alt="CardLink share sheet with six sharing channels below the metal card"
+        width={390}
+        height={844}
+        spots={[
+          { x: 83, y: 17.5, title: "The card stays in view", note: "The metal card stays visible above the share sheet." },
+          { x: 11, y: 57.8, title: "Six channels, one sheet", note: "QR, NFC, link, WhatsApp, email and Wallet all live in one list." },
+          { x: 52, y: 97, title: "Answer the first objection", note: "“Receivers don’t need the app” sits at the bottom of the sheet to remove the main reason people hesitate." },
+        ]}
+      />
+      {compare && <Compare data={compare} />}
+      {prototypeUrl && <Prototype url={prototypeUrl} title="Tap through CardLink" />}
 
       {/* ---------- design system ---------- */}
       <section data-camera className="cs-block">

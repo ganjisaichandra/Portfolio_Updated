@@ -7,7 +7,8 @@ import { soundOff, soundOn } from "./sound";
 import { ROUTE_END, STOPS, stopAt, stopIndexAt, ride } from "@/lib/ride";
 import { profile } from "@/lib/data";
 import { store } from "@/lib/store";
-import { RIDE_AT, RIDE_GO } from "@/lib/navigate";
+import { RIDE_AT, RIDE_GO, navigate } from "@/lib/navigate";
+import { useRouter } from "next/navigation";
 
 const RideScene = dynamic(() => import("./RideScene"), { ssr: false });
 
@@ -20,6 +21,7 @@ const RideScene = dynamic(() => import("./RideScene"), { ssr: false });
 */
 export default function Ride() {
   const section = useRef<HTMLElement>(null);
+  const router = useRouter();
   const bar = useRef<HTMLSpanElement>(null);
   const hint = useRef<HTMLParagraphElement>(null);
   const dots = useRef<(HTMLElement | null)[]>([]);
@@ -161,6 +163,10 @@ export default function Ride() {
           Scroll to ride <span aria-hidden="true">↓</span>
           <em>or use the <kbd>←</kbd> <kbd>→</kbd> keys</em>
         </p>
+        <a href="/quick" className="ride-quick" onClick={(e) => { e.preventDefault(); navigate(router, "/quick"); }}>
+          <span className="ride-quick-dot" aria-hidden="true" />
+          <span className="ride-quick-long">Short on time?</span> <b>Quick view</b>
+        </a>
         <button type="button" className={`ride-sound ${sound ? "is-on" : ""}`} onClick={toggleSound} aria-pressed={sound} aria-label={sound ? "Turn sound off" : "Turn sound on"}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M4 9v6h4l5 4V5L8 9H4z" />

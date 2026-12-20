@@ -18,7 +18,7 @@ import { READY } from "@/lib/navigate";
 // each case study takes the colour of its project, like a city on the ride
 const CASE_COLOR: Record<string, string> = { "/work/cardlink": "#FF8A3D", "/work/fintech": "#3B7DD8" };
 
-export default function SiteShell({ children, home = false, nav = true }: { children: React.ReactNode; home?: boolean; nav?: boolean }) {
+export default function SiteShell({ children, home = false, nav = true, quick = false }: { children: React.ReactNode; home?: boolean; nav?: boolean; quick?: boolean }) {
   const path = usePathname();
   const caseStudy = path.startsWith("/work/");
   useEffect(() => {
@@ -34,7 +34,7 @@ export default function SiteShell({ children, home = false, nav = true }: { chil
       {nav && <Nav />}
       <main
         id="top"
-        className={`${home ? "is-home" : "is-page"}${nav ? "" : " no-nav"}${caseStudy ? " is-case" : ""}`}
+        className={`${home ? "is-home" : "is-page"}${nav ? "" : " no-nav"}${caseStudy ? " is-case" : ""}${quick ? " is-quick" : ""}`}
         style={caseStudy ? { ["--city" as string]: CASE_COLOR[path] ?? "#FF8A3D" } : undefined}
       >
         {children}

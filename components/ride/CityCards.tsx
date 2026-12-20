@@ -1,14 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { animate, spring, stagger } from "animejs";
 import ContactForm from "../ContactForm";
+import GfxViewer from "../GfxViewer";
 import { navigate } from "@/lib/navigate";
 import { motionOK } from "@/lib/motion";
-import { store } from "@/lib/store";
 import { STOPS, type Stop } from "@/lib/ride";
 import { experience, graphics, profile, projects, skills } from "@/lib/data";
 
@@ -165,24 +164,6 @@ export default function CityCards({ index, onGo }: { index: number; onGo: (i: nu
   const visible = index >= 0;
   const [open, setOpen] = useState(false); // phones: the sheet can be pulled up to read more
   const [view, setView] = useState<number | null>(null); // a graphic shown full size
-  const closeView = useCallback(() => setView(null), []);
-  const stepView = useCallback((d: number) => setView((v) => (v === null ? v : (v + d + graphics.length) % graphics.length)), []);
-  useEffect(() => {
-    if (view === null) return;
-    store.lenis?.stop();
-    document.body.style.overflow = "hidden";
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") closeView();
-      if (e.key === "ArrowRight") { e.stopImmediatePropagation(); stepView(1); }
-      if (e.key === "ArrowLeft") { e.stopImmediatePropagation(); stepView(-1); }
-    };
-    window.addEventListener("keydown", onKey, true); // before the ride's own ← → keys
-    return () => {
-      window.removeEventListener("keydown", onKey, true);
-      store.lenis?.start();
-      document.body.style.overflow = "";
-    };
-  }, [view, closeView, stepView]);
 
   useEffect(() => {
     if (index >= 0) setShown(index);
@@ -245,24 +226,7 @@ export default function CityCards({ index, onGo }: { index: number; onGo: (i: nu
           </button>
         )}
       </div>
-      {view !== null && createPortal(
-        <div className="gfx-lightbox" role="dialog" aria-modal="true" aria-label={graphics[view].title} onClick={closeView}>
-          <figure onClick={(e) => e.stopPropagation()}>
-            <div className="gfx-lightbox-img" style={{ aspectRatio: `${graphics[view].w} / ${graphics[view].h}`, width: `min(88vw, calc(74vh * ${graphics[view].w / graphics[view].h}))` }}>
-              <Image src={graphics[view].src} alt={graphics[view].alt} width={graphics[view].w} height={graphics[view].h} sizes="(max-width: 900px) 92vw, 80vw" priority />
-            </div>
-            <figcaption>
-              <span>{String(view + 1).padStart(2, "0")} / {String(graphics.length).padStart(2, "0")}</span>
-              <strong>{graphics[view].title}</strong>
-              <em>{graphics[view].kind}</em>
-            </figcaption>
-          </figure>
-          <button className="gfx-nav prev" aria-label="Previous" onClick={(e) => { e.stopPropagation(); stepView(-1); }}>←</button>
-          <button className="gfx-nav next" aria-label="Next" onClick={(e) => { e.stopPropagation(); stepView(1); }}>→</button>
-          <button className="gfx-close" aria-label="Close" onClick={closeView}>✕</button>
-        </div>,
-        document.body
-      )}
+      <GfxViewer index={view} onChange={setView} />
     </aside>
   );
 }
