@@ -30,6 +30,30 @@ export default function Ride() {
   const [stop, setStop] = useState(0);
   const current = useRef(0); // the city whose cards show, or the last one passed between towns
   const [sound, setSound] = useState(false);
+
+  // a callout that points out the quick view: pops in after a moment, leaves once you start riding
+  // or after a few seconds, and stays away for good once dismissed
+  const [tip, setTip] = useState(false);
+  const [tipHover, setTipHover] = useState(false);
+  const dismissTip = useCallback(() => {
+    setTip(false);
+    setTipHover(false); // close now, even with the pointer still over it
+    try { localStorage.setItem("quick-tip-seen", "1"); } catch {}
+  }, []);
+  useEffect(() => {
+    let seen = false;
+    try { seen = localStorage.getItem("quick-tip-seen") === "1"; } catch {}
+    if (seen) return;
+    const show = setTimeout(() => setTip(true), 1200);
+    const hide = setTimeout(() => setTip(false), 10500);
+    let raf = 0;
+    const watch = () => {
+      if (ride.distance > 8) { setTip(false); return; }
+      raf = requestAnimationFrame(watch);
+    };
+    raf = requestAnimationFrame(watch);
+    return () => { clearTimeout(show); clearTimeout(hide); cancelAnimationFrame(raf); };
+  }, []);
   const toggleSound = async () => {
     const on = !sound;
     setSound(on);
@@ -163,10 +187,25 @@ export default function Ride() {
           Scroll to ride <span aria-hidden="true">↓</span>
           <em>or use the <kbd>←</kbd> <kbd>→</kbd> keys</em>
         </p>
-        <a href="/quick" className="ride-quick" onClick={(e) => { e.preventDefault(); navigate(router, "/quick"); }}>
-          <span className="ride-quick-dot" aria-hidden="true" />
-          <span className="ride-quick-long">Short on time?</span> <b>Quick view</b>
-        </a>
+        <div className="ride-quick-wrap" onMouseEnter={() => setTipHover(true)} onMouseLeave={() => setTipHover(false)}>
+          <a
+            href="/quick"
+            className="ride-quick"
+            aria-describedby="ride-quick-tip"
+            onClick={(e) => { e.preventDefault(); dismissTip(); navigate(router, "/quick"); }}
+            onFocus={() => setTipHover(true)}
+            onBlur={() => setTipHover(false)}
+          >
+            <span className="ride-quick-dot" aria-hidden="true" />
+            <span className="ride-quick-long">Short on time?</span> <b>Quick view</b>
+          </a>
+          <div id="ride-quick-tip" role="tooltip" className={`ride-quick-tip ${tip || tipHover ? "is-on" : ""}`}>
+            <p><b>Short on time?</b> See my work, experience and contact on one page, in about a minute.</p>
+            {tip && (
+              <button type="button" className="ride-quick-tip-x" onClick={dismissTip} aria-label="Dismiss tip">✕</button>
+            )}
+          </div>
+        </div>
         <button type="button" className={`ride-sound ${sound ? "is-on" : ""}`} onClick={toggleSound} aria-pressed={sound} aria-label={sound ? "Turn sound off" : "Turn sound on"}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M4 9v6h4l5 4V5L8 9H4z" />

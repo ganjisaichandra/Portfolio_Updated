@@ -2784,7 +2784,8 @@ main.is-case .crumb [aria-current] { min-width: 0; }
 @media (prefers-reduced-motion: reduce) { .cs-spot::after { animation: none; } }
 
 /* ---------- "Quick view" link on the ride ---------- */
-.ride-quick { position: absolute; z-index: 4; left: clamp(16px, 3vw, 44px); top: 96px; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px 0 14px;
+.ride-quick-wrap { position: absolute; z-index: 5; left: clamp(16px, 3vw, 44px); top: 96px; }
+.ride-quick { position: relative; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px 0 14px;
   border-radius: 99px; font-size: 0.85rem; color: rgba(245, 242, 236, 0.75); background: rgba(13, 11, 21, 0.72); border: 1px solid rgba(255, 255, 255, 0.14);
   backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); transition: background 0.3s, border-color 0.3s, color 0.3s; }
 .ride-quick b { color: #fff; font-weight: 600; }
@@ -2793,7 +2794,8 @@ main.is-case .crumb [aria-current] { min-width: 0; }
 .ride-quick:hover b { color: #0B0912; }
 .ride-quick:focus-visible { outline: 2px solid #FF8A3D; outline-offset: 3px; }
 @media (max-width: 760px) {
-  .ride-quick { top: 80px; left: 12px; height: 36px; padding: 0 12px; font-size: 0.8rem; }
+  .ride-quick-wrap { top: 80px; left: 12px; }
+  .ride-quick { height: 36px; padding: 0 12px; font-size: 0.8rem; }
   .ride-quick-long { display: none; }
   .ride-hint { top: 128px; }
   .ride-next { top: 128px; }
@@ -2889,3 +2891,22 @@ main.is-quick { --city: #FF8A3D; }
   .q-gfx { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .q-btn { min-height: 44px; padding: 0 16px; font-size: 0.88rem; }
 }
+
+/* the callout pointing at "Quick view" */
+.ride-quick-tip { position: absolute; top: calc(100% + 12px); left: 0; width: 270px; padding: 14px 38px 14px 16px; border-radius: 14px;
+  background: #fff; color: #1a1625; box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.6);
+  opacity: 0; translate: 0 -6px; scale: 0.96; transform-origin: 24px 0; pointer-events: none;
+  transition: opacity 0.3s var(--ease), translate 0.35s var(--ease), scale 0.35s var(--ease); }
+.ride-quick-tip::before { content: ""; position: absolute; top: -6px; left: 22px; width: 12px; height: 12px; background: #fff; rotate: 45deg; border-radius: 2px; }
+.ride-quick-tip.is-on { opacity: 1; translate: 0 0; scale: 1; pointer-events: auto; }
+.ride-quick-tip p { font-size: 0.86rem; line-height: 1.5; color: #3d3850; }
+.ride-quick-tip b { color: #1a1625; font-weight: 600; }
+.ride-quick-tip-x { position: absolute; top: 8px; right: 8px; width: 26px; height: 26px; border-radius: 50%; border: 0; cursor: pointer;
+  background: rgba(26, 22, 37, 0.06); color: #1a1625; font-size: 0.72rem; display: grid; place-items: center; }
+.ride-quick-tip-x:hover { background: rgba(26, 22, 37, 0.14); }
+.ride-quick-tip-x:focus-visible { outline: 2px solid #FF8A3D; outline-offset: 2px; }
+/* the green dot pulses while the callout is up, to tie the two together */
+.ride-quick-wrap:has(.ride-quick-tip.is-on) .ride-quick-dot { animation: quick-ping 1.4s ease-out infinite; }
+@keyframes quick-ping { 0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7); } 100% { box-shadow: 0 0 0 10px rgba(74, 222, 128, 0); } }
+@media (max-width: 760px) { .ride-quick-tip { width: min(260px, calc(100vw - 24px)); } }
+@media (prefers-reduced-motion: reduce) { .ride-quick-wrap:has(.ride-quick-tip.is-on) .ride-quick-dot { animation: none; } }
