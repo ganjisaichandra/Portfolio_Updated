@@ -8,15 +8,15 @@ export type Stop = {
 };
 
 export const STOPS: Stop[] = [
-  { id: "start", city: "Sai Chandra", sub: "Portfolio ride - start", color: "#FF8A3D" },
-  { id: "about", city: "About", sub: "Who I am", color: "#D0738A" },
-  { id: "hawky", city: "Hawky.ai", sub: "Creative Strategist - now", color: "#8E6BD8" },
+  { id: "start", city: "Sai Chandra", sub: "Portfolio ride - start", color: "#F88041" },
+  { id: "about", city: "About", sub: "Who I am", color: "#E33F44" },
+  { id: "hawky", city: "Hawky.ai", sub: "Creative Strategist - now", color: "#DB4264" },
   { id: "zanskar", city: "Zanskar", sub: "UI/UX Designer - 2026", color: "#3B7DD8" },
   { id: "nitap", city: "NIT Andhra Pradesh", sub: "Graduated 2026", color: "#2E9C8A" },
-  { id: "work", city: "Work", sub: "Selected projects", color: "#FF8A3D" },
-  { id: "skills", city: "Skills", sub: "Design - Tools - Code", color: "#F4A462" },
-  { id: "graphics", city: "Graphics", sub: "AI graphic design", color: "#D0738A" },
-  { id: "contact", city: "Contact", sub: "Finish line - say hi", color: "#B7B0F0" },
+  { id: "work", city: "Work", sub: "Selected projects", color: "#F88041" },
+  { id: "skills", city: "Skills", sub: "Design - Tools - Code", color: "#F99C72" },
+  { id: "graphics", city: "Graphics", sub: "AI graphic design", color: "#F6522D" },
+  { id: "contact", city: "Contact", sub: "Finish line - say hi", color: "#FFB199" },
 ];
 
 // Distances along the road, in scene units (the road's shape is in lib/road.ts).

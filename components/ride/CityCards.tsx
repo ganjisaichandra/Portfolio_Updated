@@ -99,7 +99,7 @@ function Cards({ stop, onView }: { stop: Stop; onView: (i: number) => void }) {
         <>
           {projects.map((p, i) => (
             <Go key={p.title} href={p.href} className="ride-card ride-project">
-              <span className="ride-num" style={{ color: p.color === "#1B1736" ? "#B7B0F0" : p.color }}>0{i + 1}</span>
+              <span className="ride-num" style={{ color: p.color === "#2A0E14" ? "#FFB199" : p.color }}>0{i + 1}</span>
               <span className="ride-kicker">{p.kicker}</span>
               <h3>{p.title}</h3>
               <p>{p.desc}</p>

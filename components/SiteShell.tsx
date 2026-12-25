@@ -16,7 +16,7 @@ import { READY } from "@/lib/navigate";
 // reveal. Each page mounts its own shell, so every
 // scroll-driven effect is measured fresh for that page.
 // each case study takes the colour of its project, like a city on the ride
-const CASE_COLOR: Record<string, string> = { "/work/cardlink": "#FF8A3D", "/work/fintech": "#3B7DD8" };
+const CASE_COLOR: Record<string, string> = { "/work/cardlink": "#F88041", "/work/fintech": "#3B7DD8" };
 
 export default function SiteShell({ children, home = false, nav = true, quick = false }: { children: React.ReactNode; home?: boolean; nav?: boolean; quick?: boolean }) {
   const path = usePathname();
@@ -35,12 +35,12 @@ export default function SiteShell({ children, home = false, nav = true, quick = 
       <main
         id="top"
         className={`${home ? "is-home" : "is-page"}${nav ? "" : " no-nav"}${caseStudy ? " is-case" : ""}${quick ? " is-quick" : ""}`}
-        style={caseStudy ? { ["--city" as string]: CASE_COLOR[path] ?? "#FF8A3D" } : undefined}
+        style={caseStudy ? { ["--city" as string]: CASE_COLOR[path] ?? "#F88041" } : undefined}
       >
         {children}
         {!home && <NextPage />}
       </main>
-      {caseStudy && <div style={{ ["--case-city" as string]: CASE_COLOR[path] ?? "#FF8A3D" }}><CaseRoute /></div>}
+      {caseStudy && <div style={{ ["--case-city" as string]: CASE_COLOR[path] ?? "#F88041" }}><CaseRoute /></div>}
       <Reveal />
       <Camera />
       <AnimeFX />

@@ -6,7 +6,7 @@ import { motionOK, onceInView } from "@/lib/motion";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
-const BURST_COLORS = ["#FF8A3D", "#F4A462", "#D0738A", "#8E6BD8", "#B7B0F0"];
+const BURST_COLORS = ["#F88041", "#F99C72", "#E33F44", "#DB4264", "#FFB199"];
 
 // anime.js: a burst of confetti from the send button, and a springy pop of the button itself
 function burst(button: HTMLElement) {

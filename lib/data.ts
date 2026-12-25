@@ -59,7 +59,7 @@ export const projects = [
     tags: ["Product Design", "Product Management", "Mobile App"],
     href: "/work/cardlink", // internal case-study page
     visual: "cardlink",
-    color: "#FF8A3D",
+    color: "#F88041",
   },
   {
     title: "Fintech Trading Platform",
@@ -68,7 +68,7 @@ export const projects = [
     tags: ["Product Design", "Design System", "Dashboards"],
     href: "/work/fintech", // internal case-study page
     visual: "fintech",
-    color: "#1B1736",
+    color: "#2A0E14",
   },
   {
     title: "Techkriya Tech Fest",
@@ -77,7 +77,7 @@ export const projects = [
     tags: ["UI/UX", "Interaction", "Web"],
     href: profile.links.behance,
     visual: "fest",
-    color: "#8E6BD8",
+    color: "#DB4264",
   },
   {
     title: "AI Creative Workflows",
@@ -86,7 +86,7 @@ export const projects = [
     tags: ["AI", "Motion", "Prompting"],
     href: profile.links.figma,
     visual: "ai",
-    color: "#8E6BD8",
+    color: "#DB4264",
   },
 ];
 

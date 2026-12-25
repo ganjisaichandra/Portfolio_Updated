@@ -72,7 +72,7 @@ export default function QuickView() {
           {projects.map((p) => {
             const internal = p.href.startsWith("/");
             const cover = COVER[p.href];
-            const accent = p.color === "#1B1736" ? "#3B7DD8" : p.color;
+            const accent = p.color === "#2A0E14" ? "#3B7DD8" : p.color;
             return (
               <a
                 key={p.title}

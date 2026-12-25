@@ -142,9 +142,9 @@ export default function CaseFintech() {
       <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true">
         <defs>
           <linearGradient id="fin-g" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#FF8A3D" />
-            <stop offset="0.5" stopColor="#D0738A" />
-            <stop offset="1" stopColor="#B7B0F0" />
+            <stop offset="0" stopColor="#F88041" />
+            <stop offset="0.5" stopColor="#E33F44" />
+            <stop offset="1" stopColor="#FFB199" />
           </linearGradient>
         </defs>
       </svg>

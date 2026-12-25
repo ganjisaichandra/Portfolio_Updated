@@ -19,7 +19,7 @@ import { Along, BILLBOARDS } from "./place";
 const FONT = "/fonts/PlusJakartaSans-Medium.woff";
 const W = 1600, H = 800;
 const SCREENS: Record<string, { files: string[]; tint: string; accent: string }> = {
-  "/work/cardlink": { files: ["/images/cardlink/home.png", "/images/cardlink/share.png", "/images/cardlink/contact-detail.png"], tint: "#2a1608", accent: "#FF8A3D" },
+  "/work/cardlink": { files: ["/images/cardlink/home.png", "/images/cardlink/share.png", "/images/cardlink/contact-detail.png"], tint: "#2a1608", accent: "#F88041" },
   "/work/fintech": { files: ["/images/fintech/mutual-funds.jpg", "/images/fintech/quick-menu.jpg", "/images/fintech/set-alert.jpg"], tint: "#0b1830", accent: "#3B7DD8" },
 };
 
@@ -54,7 +54,7 @@ async function drawFace(href: string) {
   const g = c.getContext("2d")!;
   const bg = g.createLinearGradient(0, 0, W, H);
   bg.addColorStop(0, look.tint);
-  bg.addColorStop(1, "#07060B");
+  bg.addColorStop(1, "#0F0708");
   g.fillStyle = bg;
   g.fillRect(0, 0, W, H);
   const glow = g.createRadialGradient(W * 0.72, H * 0.55, 40, W * 0.72, H * 0.55, 620);
@@ -106,7 +106,7 @@ async function drawFace(href: string) {
   roundRect(g, 80, H - 150, 420, 84, 42);
   g.fillStyle = look.accent;
   g.fill();
-  g.fillStyle = "#0B0912";
+  g.fillStyle = "#140A0C";
   g.font = `600 34px ${font}`;
   g.fillText("Open case study  →", 118, H - 96);
 

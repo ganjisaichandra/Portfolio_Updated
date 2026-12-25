@@ -14,7 +14,7 @@ import { horn, thud } from "./sound";
 
 const R = 0.33; // wheel radius
 const FRONT_Z = -0.72, REAR_Z = 0.72;
-const ORANGE = "#FF8A3D";
+const ORANGE = "#F88041";
 const DARK = "#17151d";
 const UP = new THREE.Vector3(0, 1, 0);
 const tmp = new THREE.Vector3();
@@ -331,7 +331,7 @@ export default function Moto({ lane }: { lane: number }) {
                   {[0, 1, 2, 3, 4, 5].map((k) => (
                     <mesh key={k} ref={(m) => { scarf.current[k] = m; }}>
                       <boxGeometry args={[0.12, 0.012, 0.11]} />
-                      <meshStandardMaterial color="#D0738A" roughness={0.9} side={THREE.DoubleSide} />
+                      <meshStandardMaterial color="#E33F44" roughness={0.9} side={THREE.DoubleSide} />
                     </mesh>
                   ))}
                 </group>
