@@ -2616,6 +2616,7 @@ main.is-case, main.is-quick { position: relative; isolation: isolate; }
 main.is-case::before, main.is-quick::before {
   content: ""; position: absolute; z-index: -1; top: 0; left: 0; right: 0; height: max(1350px, 150vh); pointer-events: none;
   background:
+    linear-gradient(90deg, rgba(58, 10, 18, 0.5) 0%, rgba(58, 10, 18, 0.42) 45%, rgba(58, 10, 18, 0.14) 78%, rgba(58, 10, 18, 0.04) 100%),
     radial-gradient(38% 30% at 100% 0%, #4E141A 0%, rgba(78, 20, 26, 0.6) 40%, transparent 75%),
     radial-gradient(34% 38% at 94% 40%, rgba(249, 164, 124, 0.95), transparent 70%),
     radial-gradient(30% 36% at 2% 52%, rgba(247, 160, 122, 0.9), transparent 70%),
@@ -2630,7 +2631,7 @@ main.is-case::before, main.is-quick::before {
 
 /* text that sits straight on the bright gradient: white, with dark maroon for emphasis */
 main.is-quick .q-kicker { color: #fff; opacity: 0.92; }
-main.is-quick .q-title em { background: none; color: #4A1018; -webkit-text-fill-color: #4A1018; font-weight: 400; }
+
 main.is-quick .q-hero .q-lead { color: #fff; text-shadow: 0 1px 14px rgba(90, 15, 25, 0.25); }
 main.is-quick .q-ride { border: 1px solid rgba(255, 255, 255, 0.45); background: rgba(255, 255, 255, 0.14); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 main.is-quick .q-ride:hover { background: rgba(255, 255, 255, 0.26); border-style: solid; }
@@ -2685,7 +2686,7 @@ main.is-quick .q-kicker { color: #fff; }
 main.is-case .cs-hero .section-label { color: rgba(255, 255, 255, 0.9); }
 main.is-case .cs-hero .section-label::after { background: rgba(255, 255, 255, 0.35); }
 main.is-case .cs-hero .cs-title small { color: #fff; opacity: 0.92; }
-main.is-case .cs-title em { background: none; color: #4A1018; -webkit-text-fill-color: #4A1018; }
+
 main.is-case .cs-hero .cs-lead { color: #fff; text-shadow: 0 1px 14px rgba(90, 15, 25, 0.25); }
 main.is-case .crumb, main.is-case .crumb-city { color: rgba(255, 255, 255, 0.88); }
 main.is-case .crumb a { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.42); color: #fff; }
@@ -2946,3 +2947,52 @@ main.is-quick { --city: #F88041; }
 @keyframes quick-ping { 0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7); } 100% { box-shadow: 0 0 0 10px rgba(74, 222, 128, 0); } }
 @media (max-width: 760px) { .ride-quick-tip { width: min(260px, calc(100vw - 24px)); } }
 @media (prefers-reduced-motion: reduce) { .ride-quick-wrap:has(.ride-quick-tip.is-on) .ride-quick-dot { animation: none; } }
+
+
+/* ---------- readable text on the warm gradient ---------- */
+@media (max-width: 760px) {
+  /* on a phone the text spans the full width, so the wash does too */
+  main.is-case::before, main.is-quick::before {
+    background:
+      linear-gradient(180deg, rgba(58, 10, 18, 0.5), rgba(58, 10, 18, 0.5)),
+      radial-gradient(38% 30% at 100% 0%, #4E141A 0%, rgba(78, 20, 26, 0.6) 40%, transparent 75%),
+      radial-gradient(50% 30% at 28% 70%, rgba(182, 43, 67, 0.95), transparent 72%),
+      radial-gradient(42% 34% at 58% 28%, rgba(227, 55, 64, 0.95), transparent 72%),
+      radial-gradient(38% 34% at 0% 100%, rgba(219, 66, 100, 0.95), transparent 72%),
+      linear-gradient(160deg, #F6702A 0%, #F2553A 45%, #F57A30 100%);
+  }
+}
+/* the highlighted word: a soft peach in italic serif, so it stands out without losing contrast */
+main.is-quick .q-title em, main.is-case .cs-title em {
+  background: none; color: #FFC9AE; -webkit-text-fill-color: #FFC9AE;
+  font-family: var(--font-playfair), Georgia, serif; font-style: italic; font-weight: 600; letter-spacing: -0.03em;
+}
+/* hero text: plain white, no faded greys */
+main.is-quick .q-hero .q-lead, main.is-case .cs-hero .cs-lead { color: #fff; }
+main.is-case .cs-hero .section-label, main.is-case .cs-hero .section-label b, main.is-case .crumb, main.is-case .crumb-city,
+main.is-case .crumb [aria-current], main.is-case .cs-hero .cs-title small { color: #fff; opacity: 1; }
+/* buttons on the gradient: dark glass with a light rim, white text */
+main.is-quick .q-btn, main.is-quick .q-ride, main.is-case .crumb a {
+  background: rgba(40, 8, 14, 0.42); border: 1px solid rgba(255, 255, 255, 0.4); color: #fff; }
+main.is-quick .q-btn:hover, main.is-quick .q-ride:hover, main.is-case .crumb a:hover { background: rgba(40, 8, 14, 0.62); border-color: rgba(255, 255, 255, 0.75); color: #fff; }
+main.is-quick .q-btn.is-main { background: #fff; border-color: #fff; color: #4A1018; }
+main.is-quick .q-btn.is-main:hover { background: #FFE9DE; color: #4A1018; }
+main.is-quick .q-jump button { color: #fff; }
+
+/* cards: solid enough that their labels read the same wherever they sit on the gradient */
+main.is-case .cs-card, main.is-case .cs-flow, main.is-case .next-tile, main.is-case .fin-area, main.is-case .fin-group,
+main.is-case .cs-meta, main.is-quick .q-facts { background: rgba(24, 9, 12, 0.86); }
+main.is-case .cs-card.is-accent {
+  background: linear-gradient(150deg, color-mix(in srgb, var(--city) 62%, #2a070d) 0%, color-mix(in srgb, var(--city) 30%, #16050a) 100%); }
+main.is-case .cs-card.is-accent p, main.is-case .cs-card.is-accent small, main.is-case .cs-card.is-accent li { color: #fff; }
+/* coloured labels: lifted toward white so they pass on the dark cards (Fintech blue included) */
+main.is-case .cs-meta dt, main.is-case .cs-moscow small, main.is-case .cs-num:not([style*="stroke"]), main.is-case .next-tile small,
+main.is-quick .q-project-body small, main.is-quick .q-project-body b { color: color-mix(in srgb, var(--city, var(--accent)) 62%, #fff); }
+main.is-quick .q-project-body small, main.is-quick .q-project-body b { color: color-mix(in srgb, var(--accent) 62%, #fff); }
+main.is-quick .q-h2 span, main.is-quick .q-job-at { color: #FFB199; }
+main.is-quick .q-facts dt { color: rgba(255, 238, 230, 0.68); }
+main.is-case .fin-nda { color: rgba(255, 238, 230, 0.82); }
+main.is-case .cs-glance-note { color: rgba(255, 238, 230, 0.72); }
+main.is-quick .q-kicker { display: inline-block; padding: 7px 12px; border-radius: 99px; background: rgba(40, 8, 14, 0.45); border: 1px solid rgba(255, 255, 255, 0.22); }
+/* highlighted step in a flow: lighter tint of the project colour with dark text, readable for orange and blue alike */
+main.is-case .cs-flow li.is-key { background: color-mix(in srgb, var(--city) 55%, #fff); color: #140A0C; }
